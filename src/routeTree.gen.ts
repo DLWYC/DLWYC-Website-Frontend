@@ -9,65 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as UsersignupRouteImport } from './routes/usersignup'
-import { Route as UserloginRouteImport } from './routes/userlogin'
-import { Route as UserdashboardRouteImport } from './routes/userdashboard'
-import { Route as SuperadminRouteImport } from './routes/superadmin'
-import { Route as RegistrationunitRouteImport } from './routes/registrationunit'
-import { Route as GalleryRouteImport } from './routes/gallery'
-import { Route as ForgotPasswordRouteImport } from './routes/forgotPassword'
-import { Route as AdminLoginRouteImport } from './routes/adminLogin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as UserdashboardIndexRouteImport } from './routes/userdashboard/index'
-import { Route as SuperadminIndexRouteImport } from './routes/superadmin/index'
-import { Route as RegistrationunitIndexRouteImport } from './routes/registrationunit/index'
-import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as AdminLoginRouteImport } from './routes/adminLogin'
+import { Route as ForgotPasswordRouteImport } from './routes/forgotPassword'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as RegistrationunitRouteImport } from './routes/registrationunit'
+import { Route as SuperadminRouteImport } from './routes/superadmin'
+import { Route as UserdashboardRouteImport } from './routes/userdashboard'
+import { Route as UserloginRouteImport } from './routes/userlogin'
+import { Route as UsersignupRouteImport } from './routes/usersignup'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
-import { Route as UserdashboardProfileRouteImport } from './routes/userdashboard/profile'
-import { Route as UserdashboardPaymentsRouteImport } from './routes/userdashboard/payments'
-import { Route as UserdashboardHostelallocationRouteImport } from './routes/userdashboard/hostelallocation'
-import { Route as UserdashboardEventhistoryRouteImport } from './routes/userdashboard/eventhistory'
-import { Route as SuperadminEventsRouteImport } from './routes/superadmin/events'
-import { Route as RegistrationunitStationsRouteImport } from './routes/registrationunit/stations'
-import { Route as EventsIdRouteImport } from './routes/events/$id'
-import { Route as AboutChaplainsRouteImport } from './routes/about/chaplains'
 import { Route as AboutChairmansRouteImport } from './routes/about/chairmans'
+import { Route as AboutChaplainsRouteImport } from './routes/about/chaplains'
+import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as EventsIdRouteImport } from './routes/events/$id'
+import { Route as RegistrationunitIndexRouteImport } from './routes/registrationunit/index'
+import { Route as RegistrationunitStationsRouteImport } from './routes/registrationunit/stations'
+import { Route as SuperadminIndexRouteImport } from './routes/superadmin/index'
+import { Route as SuperadminEventsRouteImport } from './routes/superadmin/events'
+import { Route as UserdashboardIndexRouteImport } from './routes/userdashboard/index'
+import { Route as UserdashboardEventhistoryRouteImport } from './routes/userdashboard/eventhistory'
+import { Route as UserdashboardHostelallocationRouteImport } from './routes/userdashboard/hostelallocation'
+import { Route as UserdashboardPaymentsRouteImport } from './routes/userdashboard/payments'
+import { Route as UserdashboardProfileRouteImport } from './routes/userdashboard/profile'
 import { Route as UserdashboardEventIndexRouteImport } from './routes/userdashboard/event/index'
 import { Route as UserdashboardEventVerifyPaymentRouteImport } from './routes/userdashboard/event/verifyPayment'
 
-const UsersignupRoute = UsersignupRouteImport.update({
-  id: '/usersignup',
-  path: '/usersignup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UserloginRoute = UserloginRouteImport.update({
-  id: '/userlogin',
-  path: '/userlogin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UserdashboardRoute = UserdashboardRouteImport.update({
-  id: '/userdashboard',
-  path: '/userdashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SuperadminRoute = SuperadminRouteImport.update({
-  id: '/superadmin',
-  path: '/superadmin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegistrationunitRoute = RegistrationunitRouteImport.update({
-  id: '/registrationunit',
-  path: '/registrationunit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GalleryRoute = GalleryRouteImport.update({
-  id: '/gallery',
-  path: '/gallery',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgotPassword',
-  path: '/forgotPassword',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -75,29 +45,39 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/adminLogin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgotPassword',
+  path: '/forgotPassword',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UserdashboardIndexRoute = UserdashboardIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => UserdashboardRoute,
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const SuperadminIndexRoute = SuperadminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SuperadminRoute,
+const RegistrationunitRoute = RegistrationunitRouteImport.update({
+  id: '/registrationunit',
+  path: '/registrationunit',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const RegistrationunitIndexRoute = RegistrationunitIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => RegistrationunitRoute,
+const SuperadminRoute = SuperadminRouteImport.update({
+  id: '/superadmin',
+  path: '/superadmin',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const EventsIndexRoute = EventsIndexRouteImport.update({
-  id: '/events/',
-  path: '/events/',
+const UserdashboardRoute = UserdashboardRouteImport.update({
+  id: '/userdashboard',
+  path: '/userdashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserloginRoute = UserloginRouteImport.update({
+  id: '/userlogin',
+  path: '/userlogin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersignupRoute = UsersignupRouteImport.update({
+  id: '/usersignup',
+  path: '/usersignup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutIndexRoute = AboutIndexRouteImport.update({
@@ -105,42 +85,9 @@ const AboutIndexRoute = AboutIndexRouteImport.update({
   path: '/about/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UserdashboardProfileRoute = UserdashboardProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => UserdashboardRoute,
-} as any)
-const UserdashboardPaymentsRoute = UserdashboardPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => UserdashboardRoute,
-} as any)
-const UserdashboardHostelallocationRoute =
-  UserdashboardHostelallocationRouteImport.update({
-    id: '/hostelallocation',
-    path: '/hostelallocation',
-    getParentRoute: () => UserdashboardRoute,
-  } as any)
-const UserdashboardEventhistoryRoute =
-  UserdashboardEventhistoryRouteImport.update({
-    id: '/eventhistory',
-    path: '/eventhistory',
-    getParentRoute: () => UserdashboardRoute,
-  } as any)
-const SuperadminEventsRoute = SuperadminEventsRouteImport.update({
-  id: '/events',
-  path: '/events',
-  getParentRoute: () => SuperadminRoute,
-} as any)
-const RegistrationunitStationsRoute =
-  RegistrationunitStationsRouteImport.update({
-    id: '/stations',
-    path: '/stations',
-    getParentRoute: () => RegistrationunitRoute,
-  } as any)
-const EventsIdRoute = EventsIdRouteImport.update({
-  id: '/events/$id',
-  path: '/events/$id',
+const AboutChairmansRoute = AboutChairmansRouteImport.update({
+  id: '/about/chairmans',
+  path: '/about/chairmans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutChaplainsRoute = AboutChaplainsRouteImport.update({
@@ -148,10 +95,63 @@ const AboutChaplainsRoute = AboutChaplainsRouteImport.update({
   path: '/about/chaplains',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutChairmansRoute = AboutChairmansRouteImport.update({
-  id: '/about/chairmans',
-  path: '/about/chairmans',
+const EventsIndexRoute = EventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const EventsIdRoute = EventsIdRouteImport.update({
+  id: '/events/$id',
+  path: '/events/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistrationunitIndexRoute = RegistrationunitIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RegistrationunitRoute,
+} as any)
+const RegistrationunitStationsRoute =
+  RegistrationunitStationsRouteImport.update({
+    id: '/stations',
+    path: '/stations',
+    getParentRoute: () => RegistrationunitRoute,
+  } as any)
+const SuperadminIndexRoute = SuperadminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SuperadminRoute,
+} as any)
+const SuperadminEventsRoute = SuperadminEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => SuperadminRoute,
+} as any)
+const UserdashboardIndexRoute = UserdashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UserdashboardRoute,
+} as any)
+const UserdashboardEventhistoryRoute =
+  UserdashboardEventhistoryRouteImport.update({
+    id: '/eventhistory',
+    path: '/eventhistory',
+    getParentRoute: () => UserdashboardRoute,
+  } as any)
+const UserdashboardHostelallocationRoute =
+  UserdashboardHostelallocationRouteImport.update({
+    id: '/hostelallocation',
+    path: '/hostelallocation',
+    getParentRoute: () => UserdashboardRoute,
+  } as any)
+const UserdashboardPaymentsRoute = UserdashboardPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => UserdashboardRoute,
+} as any)
+const UserdashboardProfileRoute = UserdashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => UserdashboardRoute,
 } as any)
 const UserdashboardEventIndexRoute = UserdashboardEventIndexRouteImport.update({
   id: '/event/',
@@ -184,13 +184,13 @@ export interface FileRoutesByFullPath {
   '/userdashboard/hostelallocation': typeof UserdashboardHostelallocationRoute
   '/userdashboard/payments': typeof UserdashboardPaymentsRoute
   '/userdashboard/profile': typeof UserdashboardProfileRoute
-  '/about': typeof AboutIndexRoute
-  '/events': typeof EventsIndexRoute
+  '/about/': typeof AboutIndexRoute
+  '/events/': typeof EventsIndexRoute
   '/registrationunit/': typeof RegistrationunitIndexRoute
   '/superadmin/': typeof SuperadminIndexRoute
   '/userdashboard/': typeof UserdashboardIndexRoute
   '/userdashboard/event/verifyPayment': typeof UserdashboardEventVerifyPaymentRoute
-  '/userdashboard/event': typeof UserdashboardEventIndexRoute
+  '/userdashboard/event/': typeof UserdashboardEventIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -265,13 +265,13 @@ export interface FileRouteTypes {
     | '/userdashboard/hostelallocation'
     | '/userdashboard/payments'
     | '/userdashboard/profile'
-    | '/about'
-    | '/events'
+    | '/about/'
+    | '/events/'
     | '/registrationunit/'
     | '/superadmin/'
     | '/userdashboard/'
     | '/userdashboard/event/verifyPayment'
-    | '/userdashboard/event'
+    | '/userdashboard/event/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -344,53 +344,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/usersignup': {
-      id: '/usersignup'
-      path: '/usersignup'
-      fullPath: '/usersignup'
-      preLoaderRoute: typeof UsersignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/userlogin': {
-      id: '/userlogin'
-      path: '/userlogin'
-      fullPath: '/userlogin'
-      preLoaderRoute: typeof UserloginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/userdashboard': {
-      id: '/userdashboard'
-      path: '/userdashboard'
-      fullPath: '/userdashboard'
-      preLoaderRoute: typeof UserdashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/superadmin': {
-      id: '/superadmin'
-      path: '/superadmin'
-      fullPath: '/superadmin'
-      preLoaderRoute: typeof SuperadminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/registrationunit': {
-      id: '/registrationunit'
-      path: '/registrationunit'
-      fullPath: '/registrationunit'
-      preLoaderRoute: typeof RegistrationunitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gallery': {
-      id: '/gallery'
-      path: '/gallery'
-      fullPath: '/gallery'
-      preLoaderRoute: typeof GalleryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgotPassword': {
-      id: '/forgotPassword'
-      path: '/forgotPassword'
-      fullPath: '/forgotPassword'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/adminLogin': {
@@ -400,102 +358,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/forgotPassword': {
+      id: '/forgotPassword'
+      path: '/forgotPassword'
+      fullPath: '/forgotPassword'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/userdashboard/': {
-      id: '/userdashboard/'
-      path: '/'
-      fullPath: '/userdashboard/'
-      preLoaderRoute: typeof UserdashboardIndexRouteImport
-      parentRoute: typeof UserdashboardRoute
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/superadmin/': {
-      id: '/superadmin/'
-      path: '/'
-      fullPath: '/superadmin/'
-      preLoaderRoute: typeof SuperadminIndexRouteImport
-      parentRoute: typeof SuperadminRoute
+    '/registrationunit': {
+      id: '/registrationunit'
+      path: '/registrationunit'
+      fullPath: '/registrationunit'
+      preLoaderRoute: typeof RegistrationunitRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/registrationunit/': {
-      id: '/registrationunit/'
-      path: '/'
-      fullPath: '/registrationunit/'
-      preLoaderRoute: typeof RegistrationunitIndexRouteImport
-      parentRoute: typeof RegistrationunitRoute
+    '/superadmin': {
+      id: '/superadmin'
+      path: '/superadmin'
+      fullPath: '/superadmin'
+      preLoaderRoute: typeof SuperadminRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/events/': {
-      id: '/events/'
-      path: '/events'
-      fullPath: '/events'
-      preLoaderRoute: typeof EventsIndexRouteImport
+    '/userdashboard': {
+      id: '/userdashboard'
+      path: '/userdashboard'
+      fullPath: '/userdashboard'
+      preLoaderRoute: typeof UserdashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/userlogin': {
+      id: '/userlogin'
+      path: '/userlogin'
+      fullPath: '/userlogin'
+      preLoaderRoute: typeof UserloginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/usersignup': {
+      id: '/usersignup'
+      path: '/usersignup'
+      fullPath: '/usersignup'
+      preLoaderRoute: typeof UsersignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about/': {
       id: '/about/'
       path: '/about'
-      fullPath: '/about'
+      fullPath: '/about/'
       preLoaderRoute: typeof AboutIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/userdashboard/profile': {
-      id: '/userdashboard/profile'
-      path: '/profile'
-      fullPath: '/userdashboard/profile'
-      preLoaderRoute: typeof UserdashboardProfileRouteImport
-      parentRoute: typeof UserdashboardRoute
-    }
-    '/userdashboard/payments': {
-      id: '/userdashboard/payments'
-      path: '/payments'
-      fullPath: '/userdashboard/payments'
-      preLoaderRoute: typeof UserdashboardPaymentsRouteImport
-      parentRoute: typeof UserdashboardRoute
-    }
-    '/userdashboard/hostelallocation': {
-      id: '/userdashboard/hostelallocation'
-      path: '/hostelallocation'
-      fullPath: '/userdashboard/hostelallocation'
-      preLoaderRoute: typeof UserdashboardHostelallocationRouteImport
-      parentRoute: typeof UserdashboardRoute
-    }
-    '/userdashboard/eventhistory': {
-      id: '/userdashboard/eventhistory'
-      path: '/eventhistory'
-      fullPath: '/userdashboard/eventhistory'
-      preLoaderRoute: typeof UserdashboardEventhistoryRouteImport
-      parentRoute: typeof UserdashboardRoute
-    }
-    '/superadmin/events': {
-      id: '/superadmin/events'
-      path: '/events'
-      fullPath: '/superadmin/events'
-      preLoaderRoute: typeof SuperadminEventsRouteImport
-      parentRoute: typeof SuperadminRoute
-    }
-    '/registrationunit/stations': {
-      id: '/registrationunit/stations'
-      path: '/stations'
-      fullPath: '/registrationunit/stations'
-      preLoaderRoute: typeof RegistrationunitStationsRouteImport
-      parentRoute: typeof RegistrationunitRoute
-    }
-    '/events/$id': {
-      id: '/events/$id'
-      path: '/events/$id'
-      fullPath: '/events/$id'
-      preLoaderRoute: typeof EventsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about/chaplains': {
-      id: '/about/chaplains'
-      path: '/about/chaplains'
-      fullPath: '/about/chaplains'
-      preLoaderRoute: typeof AboutChaplainsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about/chairmans': {
@@ -505,10 +421,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutChairmansRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about/chaplains': {
+      id: '/about/chaplains'
+      path: '/about/chaplains'
+      fullPath: '/about/chaplains'
+      preLoaderRoute: typeof AboutChaplainsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/': {
+      id: '/events/'
+      path: '/events'
+      fullPath: '/events/'
+      preLoaderRoute: typeof EventsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/$id': {
+      id: '/events/$id'
+      path: '/events/$id'
+      fullPath: '/events/$id'
+      preLoaderRoute: typeof EventsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registrationunit/': {
+      id: '/registrationunit/'
+      path: '/'
+      fullPath: '/registrationunit/'
+      preLoaderRoute: typeof RegistrationunitIndexRouteImport
+      parentRoute: typeof RegistrationunitRoute
+    }
+    '/registrationunit/stations': {
+      id: '/registrationunit/stations'
+      path: '/stations'
+      fullPath: '/registrationunit/stations'
+      preLoaderRoute: typeof RegistrationunitStationsRouteImport
+      parentRoute: typeof RegistrationunitRoute
+    }
+    '/superadmin/': {
+      id: '/superadmin/'
+      path: '/'
+      fullPath: '/superadmin/'
+      preLoaderRoute: typeof SuperadminIndexRouteImport
+      parentRoute: typeof SuperadminRoute
+    }
+    '/superadmin/events': {
+      id: '/superadmin/events'
+      path: '/events'
+      fullPath: '/superadmin/events'
+      preLoaderRoute: typeof SuperadminEventsRouteImport
+      parentRoute: typeof SuperadminRoute
+    }
+    '/userdashboard/': {
+      id: '/userdashboard/'
+      path: '/'
+      fullPath: '/userdashboard/'
+      preLoaderRoute: typeof UserdashboardIndexRouteImport
+      parentRoute: typeof UserdashboardRoute
+    }
+    '/userdashboard/eventhistory': {
+      id: '/userdashboard/eventhistory'
+      path: '/eventhistory'
+      fullPath: '/userdashboard/eventhistory'
+      preLoaderRoute: typeof UserdashboardEventhistoryRouteImport
+      parentRoute: typeof UserdashboardRoute
+    }
+    '/userdashboard/hostelallocation': {
+      id: '/userdashboard/hostelallocation'
+      path: '/hostelallocation'
+      fullPath: '/userdashboard/hostelallocation'
+      preLoaderRoute: typeof UserdashboardHostelallocationRouteImport
+      parentRoute: typeof UserdashboardRoute
+    }
+    '/userdashboard/payments': {
+      id: '/userdashboard/payments'
+      path: '/payments'
+      fullPath: '/userdashboard/payments'
+      preLoaderRoute: typeof UserdashboardPaymentsRouteImport
+      parentRoute: typeof UserdashboardRoute
+    }
+    '/userdashboard/profile': {
+      id: '/userdashboard/profile'
+      path: '/profile'
+      fullPath: '/userdashboard/profile'
+      preLoaderRoute: typeof UserdashboardProfileRouteImport
+      parentRoute: typeof UserdashboardRoute
+    }
     '/userdashboard/event/': {
       id: '/userdashboard/event/'
       path: '/event'
-      fullPath: '/userdashboard/event'
+      fullPath: '/userdashboard/event/'
       preLoaderRoute: typeof UserdashboardEventIndexRouteImport
       parentRoute: typeof UserdashboardRoute
     }

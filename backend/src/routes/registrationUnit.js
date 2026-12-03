@@ -3,7 +3,7 @@
  */
 import { Router } from 'express';
 import { db, save, normalizeUid, logRfidScan } from '../store.js';
-import { resolveQrScan } from '../qrCheckin.js';
+import { normalizeName, resolveQrScan } from '../qrCheckin.js';
 
 const router = Router();
 
@@ -261,6 +261,104 @@ router.post('/qr/scan', (req, res) => {
   });
 });
 
+/**
+ * POST /api/registrationUnit/attendees/import
+ * Bulk-import attendees (e.g. the real registration list) for one event.
+ * Body: { eventTitle, rows: [{ fullName, email?, phone?, gender?, archdeaconry? }] }
+ *
+ * - Generates a uniqueId for every imported attendee (continues the sequence)
+ * - Skips duplicates: same email, or same normalized name within the event
+ *   (same rules as QR check-in — never guessed)
+ * - Imported attendees get paymentStatus success (they ARE the registered
+ *   list), so their check-in QR passes appear on the dashboard immediately
+ */
+router.post('/attendees/import', (req, res) => {
+  const { eventTitle, rows } = req.body || {};
+  const event = db.events.find((e) => e.eventTitle === eventTitle || e._id === eventTitle);
+  if (!event) {
+    return res.status(400).json({ message: 'Unknown event — select a valid event first' });
+  }
+  if (!Array.isArray(rows) || rows.length === 0) {
+    return res.status(400).json({ message: 'No rows to import' });
+  }
+  if (rows.length > 5000) {
+    return res.status(400).json({ message: 'Too many rows in one import (max 5000) — split the file' });
+  }
+
+  // Continue the uniqueId sequence after the highest existing number.
+  let seq = 1;
+  for (const a of db.attendees) {
+    const m = /(\d+)\s*$/.exec(a.uniqueId || '');
+    if (m) seq = Math.max(seq, parseInt(m[1], 10) + 1);
+  }
+  const year = new Date().getFullYear();
+  const makeUserId = () =>
+    'U' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+  const imported = [];
+  const skipped = [];
+  const seenInFile = new Set();
+
+  rows.forEach((row, i) => {
+    const rowNum = i + 1;
+    const fullName = String(row?.fullName || '').replace(/\s+/g, ' ').trim();
+    if (!fullName) {
+      skipped.push({ row: rowNum, name: '', reason: 'Missing full name' });
+      return;
+    }
+    const email = String(row?.email || '').trim().toLowerCase();
+    const arch = String(row?.archdeaconry || '').trim() || '00';
+    const dedupeKey = normalizeName(fullName) + '|' + event.eventTitle;
+    if (seenInFile.has(dedupeKey)) {
+      skipped.push({ row: rowNum, name: fullName, reason: 'Duplicate name in file' });
+      return;
+    }
+    if (email && db.attendees.some((a) => (a.email || '').toLowerCase() === email)) {
+      skipped.push({ row: rowNum, name: fullName, reason: `Email already registered (${email})` });
+      return;
+    }
+    if (
+      db.attendees.some(
+        (a) =>
+          a.eventDetails?.eventTitle === event.eventTitle &&
+          normalizeName(a.fullName) === normalizeName(fullName)
+      )
+    ) {
+      skipped.push({ row: rowNum, name: fullName, reason: `Name already registered for ${event.eventTitle}` });
+      return;
+    }
+    seenInFile.add(dedupeKey);
+
+    const uniqueId = `DLW/${arch}/${year}/${String(seq++).padStart(4, '0')}`;
+    db.attendees.push({
+      userId: makeUserId(),
+      fullName,
+      email,
+      phone: String(row?.phone || '').trim(),
+      gender: String(row?.gender || '').trim(),
+      uniqueId,
+      archdeaconry: arch,
+      cardUID: '',
+      rfidTag: '',
+      createdAt: new Date().toISOString(),
+      eventDetails: {
+        eventTitle: event.eventTitle,
+        checkedInStatus: false,
+        paymentStatus: 'success',
+        paymentTime: null,
+      },
+    });
+    imported.push({ row: rowNum, fullName, uniqueId, email });
+  });
+
+  save();
+  return res.json({
+    message: `Imported ${imported.length} attendee(s), skipped ${skipped.length}`,
+    eventTitle: event.eventTitle,
+    imported,
+    skipped,
+  });
+});
 /** GET /api/registrationUnit/rfid/logs  (optional — recent scan history) */
 router.get('/rfid/logs', (_req, res) => {
   res.json({ data: db.rfidLogs.slice(0, 50) });

@@ -14,6 +14,7 @@ import { toCsv, csvCell, downloadCsv } from '@/lib/csv';
 import { parseQrPayload } from '@/lib/qr';
 import QrScannerModal from '@/components/registrationunit/QrScannerModal';
 import QrPassModal from '@/components/registrationunit/QrPassModal';
+import AttendeeImport from '@/components/registrationunit/AttendeeImport';
 
 // Add fadeIn animation styles
 const styleSheet = document.createElement("style");
@@ -1173,6 +1174,9 @@ function EventCheckInPortal() {
             </ScrollArea>
           )}
         </div>
+
+        {/* Bulk import attendees (paste from Excel / CSV) */}
+        <AttendeeImport selectedEvent={selectedEvent} onImported={() => fetchEventAttendees(false, true)} />
 
         {/* Filters */}
         <div className="bg-white rounded-lg shadow-sm border p-4 mb-6">
