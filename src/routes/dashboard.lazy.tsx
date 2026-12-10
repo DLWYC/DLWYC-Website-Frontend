@@ -13,7 +13,7 @@ function RouteComponent() {
     <div className="px-1 bg-[#f4f6f9]">
       <SidebarProvider className="relative">
         <AppSidebar />
-        <main className={cn("w-full px-1 py-2 overflow-auto space-y-2")}>
+        <main className={cn("w-full")}>
           <AppNavBar />
           <Outlet />
         </main>

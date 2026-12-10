@@ -1,29 +1,38 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuthUser } from "@/features/auth/hooks/useAuthUser";
 
+const getInitials = (name?: string) =>
+  (name ?? "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase() || "U";
+
 const UserProfileImage = ({
   imageWidth,
-  className,
+  className = "",
 }: {
   imageWidth: number;
   className?: string;
 }) => {
   const { data: user } = useAuthUser();
+
   return (
     <Avatar
       style={{ width: `${imageWidth}px`, height: `${imageWidth}px` }}
-      className={`flex place-content-center items-center ${className}`}
+      className={`h-full w-full object-cover ${className}`}
     >
       <AvatarImage
-        src={user.profilePicture}
+        src={user?.profilePicture || undefined}
+        alt={user?.fullName ?? "User profile"}
         loading="lazy"
-        className="text-[20px] bg-primary-main text-white font-rubik"
+        decoding="async"
+        className="h-full w-full object-cover"
       />
       <AvatarFallback className="text-[15px] bg-primary-main text-white font-rubik">
-        {user?.fullName
-          .split(" ")
-          .map((part: any) => part[0])
-          .join("")}
+        {getInitials(user?.fullName)}
       </AvatarFallback>
     </Avatar>
   );

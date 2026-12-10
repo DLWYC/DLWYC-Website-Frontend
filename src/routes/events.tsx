@@ -45,10 +45,12 @@ function countdown(date: Date) {
    and pass a `limit` there if you want one hook for both pages. */
 function usePublicEvents() {
   return useQuery({
-    queryKey: ["homepageEvents"],
-    queryFn: async () => (await api.get("/events/all-events"))?.data?.events as EventItem[] ?? [],
+    queryKey: ["allEvents"],
+    queryFn: async () =>
+      (await api.get("/events/all-events"))?.data ?? { events: [] },
     staleTime: 5 * 60 * 1000,
-    select: (events) => events.filter(isUpcoming).sort(byDate),
+    select: (data: { events?: EventItem[] }) =>
+      (data?.events ?? []).filter(isUpcoming).sort(byDate),
   });
 }
 

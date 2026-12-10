@@ -107,6 +107,8 @@ function csvEscape(value: unknown): string {
 
 // -------------------------------------------------------------------------
 
+const EMPTY_ROWS: MemberRecord[] = [];
+
 function ViewPayment() {
   // The event is now a user choice, not something read off the logged-in
   // user — this is local state driven entirely by the dropdown below.
@@ -121,19 +123,11 @@ function ViewPayment() {
   const { data, isLoading, isFetching, isError, error, refetch } =
     useFetchMemberCodes(eventId);
 
-  // FIX: `data` here isn't guaranteed to be a flat array — depending on how
-  // useFetchMemberCodes's `select` normalizes the response, it may come
-  // back wrapped as `{ codes: [...], type: '...' }` (the same shape
-  // useFetchAllEvents returns for events, i.e. `{ events: [...], type }`).
-  // Treating that wrapper object as `rows` is what caused
-  // `sortedData.slice is not a function` — an object was flowing all the
-  // way through filteredData/sortedData untouched (empty search + no sort
-  // applied means both just pass the value through) until `.slice()`
-  // finally choked on it. Normalizing once, right here, means nothing
-  // downstream has to guard against it again.
-  const rows: MemberRecord[] = Array.isArray(data)
-    ? data
-    : ((data as any)?.codes ?? []);
+  const rows: MemberRecord[] = useMemo(() => {
+    if (Array.isArray(data)) return data;
+    const nested = (data as any)?.codes;
+    return Array.isArray(nested) ? nested : EMPTY_ROWS;
+  }, [data]);
 
   const hasEvent = eventId !== "";
 
@@ -154,10 +148,16 @@ function ViewPayment() {
   const [pageSize, setPageSize] = useState(5);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showColumnSelector, setShowColumnSelector] = useState(false);
-  const [isRefreshing, setIsRefreshing] = useState(false);
   const [visibleColumns, setVisibleColumns] = useState(DEFAULT_VISIBLE_COLUMNS);
 
   const columnSelectorRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   // Switching events means the old search/sort/page no longer makes sense
   // against the new dataset — reset the table's local state each time.
@@ -267,7 +267,8 @@ function ViewPayment() {
     try {
       await navigator.clipboard.writeText(code);
       setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedId(null), 2000);
     } catch (err) {
       console.error("Failed to copy:", err);
       toast.error("Failed to copy payment code");
@@ -292,15 +293,12 @@ function ViewPayment() {
   }, [columns, sortedData]);
 
   const handleRefresh = useCallback(async () => {
-    setIsRefreshing(true);
     try {
       await refetch();
       toast.success("Data refreshed successfully!");
     } catch (err) {
       console.error("Failed to refresh data:", err);
       toast.error("Failed to refresh data");
-    } finally {
-      setIsRefreshing(false);
     }
   }, [refetch]);
 
@@ -332,15 +330,15 @@ function ViewPayment() {
             <div className="flex items-center lg:justify-between lg:gap-5 gap-3 lg:mt-0 mt-2">
               <button
                 onClick={handleRefresh}
-                disabled={isRefreshing || isLoading || !hasEvent}
+                disabled={isFetching || isLoading || !hasEvent}
                 className="flex items-center gap-2 lg:px-4 lg:py-2 px-[25px] py-[7px] text-white rounded-sm hover:bg-opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{ backgroundColor: "#091e54" }}
               >
                 <RefreshCw
-                  className={`w-4 h-4 ${isRefreshing ? "animate-spin" : ""}`}
+                  className={`w-4 h-4 ${isFetching ? "animate-spin" : ""}`}
                 />
                 <p className="lg:flex hidden">
-                  {isRefreshing ? "Refreshing..." : "Refresh"}
+                  {isFetching ? "Refreshing..." : "Refresh"}
                 </p>
               </button>
               <button

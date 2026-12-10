@@ -1,15 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import {z} from 'zod'
+import { createFileRoute } from "@tanstack/react-router";
 
-const eventSchema = z.object({
-  trxref: z.string().optional(),
-})
-
-export const Route = createFileRoute('/dashboard/events/$id')({
-  component: RouteComponent,
-  validateSearch: (search) => eventSchema.parse(search),
-})
-
-function RouteComponent() {
-  return <div>Hello "/dashboard/events/"!</div>
-}
+export const Route = createFileRoute("/dashboard/events/$id")({
+  validateSearch: (search: Record<string, unknown>): { trxref?: string } => ({
+    trxref: typeof search.trxref === "string" ? search.trxref : undefined,
+  }),
+});

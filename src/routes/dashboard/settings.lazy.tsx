@@ -1,5 +1,5 @@
 import { createLazyFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pencil, Loader2, ImageUp } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -64,12 +64,43 @@ interface BasicInformation {
   email: string;
 }
 
+const EMPTY_INFO: BasicInformation = {
+  fullName: "",
+  age: "",
+  archdeaconry: "",
+  parish: "",
+  gender: "",
+  family: "",
+  occupation: "",
+  email: "",
+};
+
+const toBasicInfo = (user: any): BasicInformation => ({
+  fullName: user?.fullName ?? "",
+  age: user?.age != null ? String(user.age) : "",
+  archdeaconry: user?.archdeaconry ?? "",
+  parish: user?.parish ?? "",
+  gender: user?.gender ?? "",
+  family: user?.family ?? "",
+  occupation: user?.occupation ?? user?.profession ?? "",
+  email: user?.email ?? "",
+});
+
 function RouteComponent() {
   const { data: user } = useAuthUser();
 
-  const [avatarUrl, setAvatarUrl] = useState(user?.profilePicture);
+  const [avatarUrl, setAvatarUrl] = useState<string>(user?.profilePicture ?? "");
+  const [basicInfo, setBasicInfo] = useState<BasicInformation>(() =>
+    user ? toBasicInfo(user) : EMPTY_INFO,
+  );
 
-  const [basicInfo, setBasicInfo] = useState<BasicInformation>(user);
+  // Sync form state whenever user query resolves or updates after profile save
+  useEffect(() => {
+    if (!user) return;
+    setBasicInfo(toBasicInfo(user));
+    setAvatarUrl(user.profilePicture ?? "");
+  }, [user]);
+
   return (
     <div className="w-full p-4 sm:p-6 lg:p-8 bg-white rounded-[10px] font-rubik">
       <div className="mb-6">
@@ -83,7 +114,9 @@ function RouteComponent() {
         <ProfileSummaryCard
           fullName={basicInfo.fullName}
           avatarUrl={avatarUrl}
-          onAvatarChange={setAvatarUrl}
+          onAvatarChange={(url) => {
+            if (url) setAvatarUrl(url);
+          }}
         />
 
         <Card>
@@ -98,14 +131,12 @@ function RouteComponent() {
 
 function ProfileSummaryCard({
   fullName,
-  // occupation,
   avatarUrl,
   onAvatarChange,
 }: {
   fullName: string;
-  // occupation: string;
   avatarUrl: string;
-  onAvatarChange: (url: string) => void;
+  onAvatarChange: (url?: string) => void;
 }) {
   const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -127,12 +158,9 @@ function ProfileSummaryCard({
 
         <div>
           <p className="text-base font-semibold">{fullName}</p>
-          {/* <p className="text-sm text-muted-foreground">{occupation}</p>  */}
         </div>
 
-        <Badge variant="secondary" className="mt-1">
-          {/* Standard Member */}
-        </Badge>
+        <Badge variant="secondary" className="mt-1" />
       </CardContent>
 
       <EditAvatarDialog
@@ -145,10 +173,6 @@ function ProfileSummaryCard({
   );
 }
 
-// ---------------------------------------------------------------------------
-// Edit avatar dialog — only changes the profile image
-// ---------------------------------------------------------------------------
-
 function EditAvatarDialog({
   open,
   onOpenChange,
@@ -158,7 +182,7 @@ function EditAvatarDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentAvatarUrl: string;
-  onUploaded: (url: string) => void;
+  onUploaded: (url?: string) => void;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -166,6 +190,12 @@ function EditAvatarDialog({
   const [error, setError] = useState<string | null>(null);
   const { mutateAsync: uploadAvatar, isPending: isUploading } =
     useProfileImageUploader();
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   function resetState() {
     setSelectedFile(null);
@@ -189,14 +219,12 @@ function EditAvatarDialog({
 
     try {
       const response = await uploadAvatar(selectedFile);
-
-      onUploaded(response.url);
-
+      if (response?.url) {
+        onUploaded(response.url);
+      }
       onOpenChange(false);
       resetState();
-    } catch (err) {
-      console.error("Avatar upload error:", err);
-
+    } catch {
       setError("Something went wrong while uploading. Please try again.");
     }
   }
@@ -220,8 +248,9 @@ function EditAvatarDialog({
         <div className="flex flex-col items-center gap-4 py-2">
           <Avatar className="h-28 w-28">
             <AvatarImage
-              src={previewUrl ?? currentAvatarUrl}
+              src={previewUrl ?? (currentAvatarUrl || undefined)}
               alt="Avatar preview"
+              className="h-full w-full object-cover"
             />
             <AvatarFallback>?</AvatarFallback>
           </Avatar>
@@ -273,10 +302,6 @@ function EditAvatarDialog({
   );
 }
 
-// ---------------------------------------------------------------------------
-// Basic Information form
-// ---------------------------------------------------------------------------
-
 function BasicInformationForm({
   value,
   onChange,
@@ -286,7 +311,6 @@ function BasicInformationForm({
 }) {
   const { mutate, isPending } = useUpdateProfile();
 
-  // Parishes are scoped to whichever archdeaconry is currently selected.
   const parishOptions =
     Churches.find((group) => group.archdeaconry === value.archdeaconry)
       ?.churches ?? [];
@@ -299,7 +323,6 @@ function BasicInformationForm({
   }
 
   function handleSave() {
-    // Simply pass the current form state into the mutation
     mutate(value);
   }
 

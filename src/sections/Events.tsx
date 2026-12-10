@@ -27,13 +27,14 @@ const byDate = (a: EventItem, b: EventItem) =>
 
 function useUpcomingEvents(limit = HOME_LIMIT) {
   return useQuery({
-    queryKey: ["homepageEvents"],
+    queryKey: ["allEvents"],
     queryFn: async () => {
       const res = await api.get("/events/all-events");
-      return (res?.data?.events ?? []) as EventItem[];
+      return res?.data ?? { events: [] };
     },
     staleTime: 5 * 60 * 1000,
-    select: (events) => events.filter(isUpcoming).sort(byDate).slice(0, limit),
+    select: (data: { events?: EventItem[] }) =>
+      (data?.events ?? []).filter(isUpcoming).sort(byDate).slice(0, limit),
   });
 }
 

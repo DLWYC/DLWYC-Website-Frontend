@@ -42,7 +42,7 @@ export function EventCard({ events: event }: EventCardProps) {
       )
     : 0;
   const nearlyFull = pct >= 90;
-  const eventFull = pct == 100;
+  const eventFull = pct >= 100;
 
   // The card renders inside a <DrawerTrigger>, which is itself a button.
   // A nested <button> for the bookmark would be invalid HTML and would
@@ -68,6 +68,8 @@ export function EventCard({ events: event }: EventCardProps) {
           <img
             src={event.eventImage}
             alt={event.eventTitle}
+            loading="lazy"
+            decoding="async"
             className="lg:h-full h-50 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         ) : null}

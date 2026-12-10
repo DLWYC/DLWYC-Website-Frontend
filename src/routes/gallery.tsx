@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaArrowLeft,
@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 
 const TOTAL_IMAGES = 96;
+const PAGE_SIZE = 24;
 
 type GalleryImage = {
   src: string;
@@ -55,40 +56,53 @@ export const Route = createFileRoute("/gallery")({
 });
 
 function GalleryPage() {
-  const [selected, setSelected] = useState<GalleryImage | null>(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const openImage = (img: GalleryImage, index: number) => {
-    setSelected(img);
+  const selected = selectedIndex !== null ? images[selectedIndex] : null;
+  const visibleImages = images.slice(0, visibleCount);
+  const hasMore = visibleCount < images.length;
+
+  const openImage = useCallback((index: number) => {
     setSelectedIndex(index);
-  };
+  }, []);
 
-  const showNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const closeLightbox = useCallback(() => {
+    setSelectedIndex(null);
+  }, []);
+
+  const showNext = useCallback((e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev + 1) % images.length,
+    );
+  }, []);
+
+  const showPrev = useCallback((e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev - 1 + images.length) % images.length,
+    );
+  }, []);
+
+  useEffect(() => {
     if (selectedIndex === null) return;
-
-    const next = (selectedIndex + 1) % images.length;
-    setSelected(images[next]);
-    setSelectedIndex(next);
-  };
-
-  const showPrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedIndex === null) return;
-
-    const prev = (selectedIndex - 1 + images.length) % images.length;
-    setSelected(images[prev]);
-    setSelectedIndex(prev);
-  };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight") showNext();
+      else if (e.key === "ArrowLeft") showPrev();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedIndex, closeLightbox, showNext, showPrev]);
 
   return (
     <div className="min-h-screen bg-white py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Back link */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
         >
           <Link
             to="/"
@@ -98,12 +112,11 @@ function GalleryPage() {
           </Link>
         </motion.div>
 
-        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-center max-w-3xl mx-auto mb-4"
+          transition={{ duration: 0.5, delay: 0.05 }}
+          className="text-center max-w-3xl mx-auto mb-8"
         >
           <span className="inline-block text-primary text-sm font-semibold tracking-widest uppercase mb-4 font-grotesk">
             Gallery
@@ -117,53 +130,54 @@ function GalleryPage() {
           </p>
         </motion.div>
 
-        {/* Bento Grid */}
+        {/* Bento Grid (paginated in batches of 24 to avoid 96 simultaneous network/decode stalls) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] sm:auto-rows-[200px] lg:auto-rows-[220px] gap-3 sm:gap-4">
-          {images.map((img, i) => {
+          {visibleImages.map((img, i) => {
             const pattern = bentoPatterns[i % bentoPatterns.length];
             const tileClass = getTileClass(pattern);
 
             return (
-              <motion.button
-                key={i}
-                layout
-                style={{
-                  backgroundColor: "transparent",
-                  border: "none",
-                  padding: 0,
-                }}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.45,
-                  delay: (i % 9) * 0.05,
-                  ease: [0.25, 0.46, 0.45, 0.94],
-                }}
-                whileHover={{ scale: 1.02, zIndex: 10 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => openImage(img, i)}
+              <button
+                key={img.src}
+                type="button"
+                onClick={() => openImage(i)}
                 className={`
                   ${tileClass}
                   relative overflow-hidden rounded-xl
                   shadow-sm hover:shadow-xl
-                  transition-shadow duration-300 cursor-pointer group
+                  transition-all duration-300 cursor-pointer group
+                  [content-visibility:auto] [contain-intrinsic-size:auto_220px]
                 `}
               >
                 <img
                   src={img.src}
                   alt={img.alt}
-                  loading="lazy"
+                  loading={i < 6 ? "eager" : "lazy"}
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute bottom-3 left-3 text-white text-xs font-medium tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-grotesk">
                   View
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>
+
+        {hasMore && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleCount((c) => Math.min(c + PAGE_SIZE, images.length))
+              }
+              className="rounded-full bg-blue-600 px-8 py-3 font-grotesk text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500 cursor-pointer"
+            >
+              Load more photos ({images.length - visibleCount} remaining)
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox */}
@@ -173,25 +187,21 @@ function GalleryPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={() => setSelected(null)}
+            onClick={closeLightbox}
           >
-            {/* Close button */}
-            <motion.button
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.5 }}
-              transition={{ delay: 0.1 }}
+            <button
+              type="button"
               className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-blue-600 transition-all z-10"
-              onClick={() => setSelected(null)}
+              onClick={closeLightbox}
               aria-label="Close"
             >
               <FaTimes size={20} />
-            </motion.button>
+            </button>
 
-            {/* Prev button */}
             <button
+              type="button"
               onClick={showPrev}
               className="absolute left-4 sm:left-8 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-blue-600 transition-all z-10"
               aria-label="Previous image"
@@ -199,8 +209,8 @@ function GalleryPage() {
               <FaChevronLeft size={18} />
             </button>
 
-            {/* Next button */}
             <button
+              type="button"
               onClick={showNext}
               className="absolute right-4 sm:right-8 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-blue-600 transition-all z-10"
               aria-label="Next image"
@@ -208,20 +218,19 @@ function GalleryPage() {
               <FaChevronRight size={18} />
             </button>
 
-            {/* Image */}
             <motion.img
               key={selected.src}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
               src={selected.src}
               alt={selected.alt}
+              decoding="async"
               className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
 
-            {/* Counter */}
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 text-sm font-grotesk">
               {selectedIndex + 1} / {images.length}
             </div>

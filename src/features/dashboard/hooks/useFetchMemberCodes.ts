@@ -27,10 +27,6 @@ interface CodesResponse {
   };
 }
 
-// The array actually lives at `data.codes`, not `data` itself — this is the
-// one place that mapping happens, so the component never has to know the
-// wire shape. Also normalises `user: null` (an unused ticket) to a safe
-// display fallback instead of leaking `null` into the table.
 const selectRows = (res: CodesResponse): MemberRecord[] => {
   const codes = res?.data?.codes;
   if (!Array.isArray(codes)) return [];
@@ -48,22 +44,17 @@ export function useFetchMemberCodes(eventId: string) {
   return useQuery({
     queryKey: ["member-codes", eventId],
     queryFn: async ({ signal }) => {
-      const token = localStorage.getItem("token");
-
-      const res = await api.get(`/events/member-codes?eventID=${eventId}`, {
-        signal,
-        headers: {
-          authorization: `Bearer ${token}`,
-        },
-      });
-
+      const res = await api.get(
+        `/events/member-codes?eventID=${encodeURIComponent(eventId)}`,
+        { signal },
+      );
       return res.data as CodesResponse;
     },
-    enabled: Boolean(eventId), // no request until an event is picked
-    placeholderData: keepPreviousData, // old table stays on screen while the new one loads
-    staleTime: 60_000, // 1 min: re-visiting the tab doesn't refetch
-    gcTime: 5 * 60_000, // cached events switch back instantly
+    enabled: Boolean(eventId),
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+    gcTime: 5 * 60_000,
     refetchOnWindowFocus: false,
-    select: selectRows, // normalise once, not in the component
+    select: selectRows,
   });
 }

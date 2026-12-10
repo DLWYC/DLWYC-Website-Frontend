@@ -19,9 +19,20 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ArchdeaconLeadersRouteImport } from './routes/archdeacon-leaders'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as DashboardFamilyRouteImport } from './routes/dashboard/family'
+import { Route as DashboardAccomodationRouteImport } from './routes/dashboard/accomodation'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as AdminSeedingRouteImport } from './routes/admin/seeding'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminHostelsRouteImport } from './routes/admin/hostels'
+import { Route as AdminFamiliesRouteImport } from './routes/admin/families'
+import { Route as AdminEventsIndexRouteImport } from './routes/admin/events/index'
 import { Route as DashboardEventsIdRouteImport } from './routes/dashboard/events/$id'
+import { Route as AdminEventsEventIdRouteImport } from './routes/admin/events/$eventId'
 
 const SignupLazyRouteImport = createFileRoute('/signup')()
 const ResetPasswordLazyRouteImport = createFileRoute('/resetPassword')()
@@ -91,6 +102,11 @@ const ArchdeaconLeadersRoute = ArchdeaconLeadersRouteImport.update({
   path: '/archdeacon-leaders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -108,6 +124,11 @@ const DashboardIndexLazyRoute = DashboardIndexLazyRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/index.lazy').then((d) => d.Route),
 )
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const DashboardSettingsLazyRoute = DashboardSettingsLazyRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -122,6 +143,41 @@ const DashboardCodesLazyRoute = DashboardCodesLazyRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/codes.lazy').then((d) => d.Route),
 )
+const DashboardFamilyRoute = DashboardFamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAccomodationRoute = DashboardAccomodationRouteImport.update({
+  id: '/accomodation',
+  path: '/accomodation',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSeedingRoute = AdminSeedingRouteImport.update({
+  id: '/seeding',
+  path: '/seeding',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminHostelsRoute = AdminHostelsRouteImport.update({
+  id: '/hostels',
+  path: '/hostels',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFamiliesRoute = AdminFamiliesRouteImport.update({
+  id: '/families',
+  path: '/families',
+  getParentRoute: () => AdminRoute,
+} as any)
 const DashboardEventsIndexLazyRoute =
   DashboardEventsIndexLazyRouteImport.update({
     id: '/events/',
@@ -130,6 +186,11 @@ const DashboardEventsIndexLazyRoute =
   } as any).lazy(() =>
     import('./routes/dashboard/events/index.lazy').then((d) => d.Route),
   )
+const AdminEventsIndexRoute = AdminEventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const DashboardEventsIdRoute = DashboardEventsIdRouteImport.update({
   id: '/events/$id',
   path: '/events/$id',
@@ -137,10 +198,16 @@ const DashboardEventsIdRoute = DashboardEventsIdRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/events/$id.lazy').then((d) => d.Route),
 )
+const AdminEventsEventIdRoute = AdminEventsEventIdRouteImport.update({
+  id: '/events/$eventId',
+  path: '/events/$eventId',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/archdeacon-leaders': typeof ArchdeaconLeadersRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRouteWithChildren
@@ -152,10 +219,20 @@ export interface FileRoutesByFullPath {
   '/forgotPassword': typeof ForgotPasswordLazyRoute
   '/resetPassword': typeof ResetPasswordLazyRoute
   '/signup': typeof SignupLazyRoute
+  '/admin/families': typeof AdminFamiliesRoute
+  '/admin/hostels': typeof AdminHostelsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/seeding': typeof AdminSeedingRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/accomodation': typeof DashboardAccomodationRoute
+  '/dashboard/family': typeof DashboardFamilyRoute
   '/dashboard/codes': typeof DashboardCodesLazyRoute
   '/dashboard/settings': typeof DashboardSettingsLazyRoute
+  '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexLazyRoute
+  '/admin/events/$eventId': typeof AdminEventsEventIdRoute
   '/dashboard/events/$id': typeof DashboardEventsIdRoute
+  '/admin/events/': typeof AdminEventsIndexRoute
   '/dashboard/events/': typeof DashboardEventsIndexLazyRoute
 }
 export interface FileRoutesByTo {
@@ -171,16 +248,27 @@ export interface FileRoutesByTo {
   '/forgotPassword': typeof ForgotPasswordLazyRoute
   '/resetPassword': typeof ResetPasswordLazyRoute
   '/signup': typeof SignupLazyRoute
+  '/admin/families': typeof AdminFamiliesRoute
+  '/admin/hostels': typeof AdminHostelsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/seeding': typeof AdminSeedingRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/accomodation': typeof DashboardAccomodationRoute
+  '/dashboard/family': typeof DashboardFamilyRoute
   '/dashboard/codes': typeof DashboardCodesLazyRoute
   '/dashboard/settings': typeof DashboardSettingsLazyRoute
+  '/admin': typeof AdminIndexRoute
   '/dashboard': typeof DashboardIndexLazyRoute
+  '/admin/events/$eventId': typeof AdminEventsEventIdRoute
   '/dashboard/events/$id': typeof DashboardEventsIdRoute
+  '/admin/events': typeof AdminEventsIndexRoute
   '/dashboard/events': typeof DashboardEventsIndexLazyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/archdeacon-leaders': typeof ArchdeaconLeadersRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRouteWithChildren
@@ -192,10 +280,20 @@ export interface FileRoutesById {
   '/forgotPassword': typeof ForgotPasswordLazyRoute
   '/resetPassword': typeof ResetPasswordLazyRoute
   '/signup': typeof SignupLazyRoute
+  '/admin/families': typeof AdminFamiliesRoute
+  '/admin/hostels': typeof AdminHostelsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/seeding': typeof AdminSeedingRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/dashboard/accomodation': typeof DashboardAccomodationRoute
+  '/dashboard/family': typeof DashboardFamilyRoute
   '/dashboard/codes': typeof DashboardCodesLazyRoute
   '/dashboard/settings': typeof DashboardSettingsLazyRoute
+  '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexLazyRoute
+  '/admin/events/$eventId': typeof AdminEventsEventIdRoute
   '/dashboard/events/$id': typeof DashboardEventsIdRoute
+  '/admin/events/': typeof AdminEventsIndexRoute
   '/dashboard/events/': typeof DashboardEventsIndexLazyRoute
 }
 export interface FileRouteTypes {
@@ -203,6 +301,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/archdeacon-leaders'
     | '/contact'
     | '/dashboard'
@@ -214,10 +313,20 @@ export interface FileRouteTypes {
     | '/forgotPassword'
     | '/resetPassword'
     | '/signup'
+    | '/admin/families'
+    | '/admin/hostels'
+    | '/admin/login'
+    | '/admin/seeding'
+    | '/admin/users'
+    | '/dashboard/accomodation'
+    | '/dashboard/family'
     | '/dashboard/codes'
     | '/dashboard/settings'
+    | '/admin/'
     | '/dashboard/'
+    | '/admin/events/$eventId'
     | '/dashboard/events/$id'
+    | '/admin/events/'
     | '/dashboard/events/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -233,15 +342,26 @@ export interface FileRouteTypes {
     | '/forgotPassword'
     | '/resetPassword'
     | '/signup'
+    | '/admin/families'
+    | '/admin/hostels'
+    | '/admin/login'
+    | '/admin/seeding'
+    | '/admin/users'
+    | '/dashboard/accomodation'
+    | '/dashboard/family'
     | '/dashboard/codes'
     | '/dashboard/settings'
+    | '/admin'
     | '/dashboard'
+    | '/admin/events/$eventId'
     | '/dashboard/events/$id'
+    | '/admin/events'
     | '/dashboard/events'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/archdeacon-leaders'
     | '/contact'
     | '/dashboard'
@@ -253,16 +373,27 @@ export interface FileRouteTypes {
     | '/forgotPassword'
     | '/resetPassword'
     | '/signup'
+    | '/admin/families'
+    | '/admin/hostels'
+    | '/admin/login'
+    | '/admin/seeding'
+    | '/admin/users'
+    | '/dashboard/accomodation'
+    | '/dashboard/family'
     | '/dashboard/codes'
     | '/dashboard/settings'
+    | '/admin/'
     | '/dashboard/'
+    | '/admin/events/$eventId'
     | '/dashboard/events/$id'
+    | '/admin/events/'
     | '/dashboard/events/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ArchdeaconLeadersRoute: typeof ArchdeaconLeadersRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRouteWithChildren
@@ -355,6 +486,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchdeaconLeadersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -376,6 +514,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexLazyRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/dashboard/settings': {
       id: '/dashboard/settings'
       path: '/settings'
@@ -390,12 +535,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCodesLazyRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/family': {
+      id: '/dashboard/family'
+      path: '/family'
+      fullPath: '/dashboard/family'
+      preLoaderRoute: typeof DashboardFamilyRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/accomodation': {
+      id: '/dashboard/accomodation'
+      path: '/accomodation'
+      fullPath: '/dashboard/accomodation'
+      preLoaderRoute: typeof DashboardAccomodationRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seeding': {
+      id: '/admin/seeding'
+      path: '/seeding'
+      fullPath: '/admin/seeding'
+      preLoaderRoute: typeof AdminSeedingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/hostels': {
+      id: '/admin/hostels'
+      path: '/hostels'
+      fullPath: '/admin/hostels'
+      preLoaderRoute: typeof AdminHostelsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/families': {
+      id: '/admin/families'
+      path: '/families'
+      fullPath: '/admin/families'
+      preLoaderRoute: typeof AdminFamiliesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/dashboard/events/': {
       id: '/dashboard/events/'
       path: '/events'
       fullPath: '/dashboard/events/'
       preLoaderRoute: typeof DashboardEventsIndexLazyRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/admin/events/': {
+      id: '/admin/events/'
+      path: '/events'
+      fullPath: '/admin/events/'
+      preLoaderRoute: typeof AdminEventsIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/dashboard/events/$id': {
       id: '/dashboard/events/$id'
@@ -404,10 +605,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardEventsIdRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/admin/events/$eventId': {
+      id: '/admin/events/$eventId'
+      path: '/events/$eventId'
+      fullPath: '/admin/events/$eventId'
+      preLoaderRoute: typeof AdminEventsEventIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminFamiliesRoute: typeof AdminFamiliesRoute
+  AdminHostelsRoute: typeof AdminHostelsRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminSeedingRoute: typeof AdminSeedingRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminEventsEventIdRoute: typeof AdminEventsEventIdRoute
+  AdminEventsIndexRoute: typeof AdminEventsIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminFamiliesRoute: AdminFamiliesRoute,
+  AdminHostelsRoute: AdminHostelsRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminSeedingRoute: AdminSeedingRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminEventsEventIdRoute: AdminEventsEventIdRoute,
+  AdminEventsIndexRoute: AdminEventsIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface DashboardRouteChildren {
+  DashboardAccomodationRoute: typeof DashboardAccomodationRoute
+  DashboardFamilyRoute: typeof DashboardFamilyRoute
   DashboardCodesLazyRoute: typeof DashboardCodesLazyRoute
   DashboardSettingsLazyRoute: typeof DashboardSettingsLazyRoute
   DashboardIndexLazyRoute: typeof DashboardIndexLazyRoute
@@ -416,6 +650,8 @@ interface DashboardRouteChildren {
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAccomodationRoute: DashboardAccomodationRoute,
+  DashboardFamilyRoute: DashboardFamilyRoute,
   DashboardCodesLazyRoute: DashboardCodesLazyRoute,
   DashboardSettingsLazyRoute: DashboardSettingsLazyRoute,
   DashboardIndexLazyRoute: DashboardIndexLazyRoute,
@@ -430,6 +666,7 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   ArchdeaconLeadersRoute: ArchdeaconLeadersRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRouteWithChildren,

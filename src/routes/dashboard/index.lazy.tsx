@@ -9,6 +9,8 @@ import { Separator } from "@/components/ui/separator";
 import { EventCard } from "@/components/Cards/EventCards";
 import { useAuthUser } from "@/features/auth/hooks/useAuthUser";
 import { useGetDashboardStats } from "@/features/dashboard/hooks/useGetDashhboardStats";
+import { useGetMyFamily } from "@/features/dashboard/hooks/useGetMyFamily";
+import { useGetMyRoom } from "@/features/dashboard/hooks/useGetMyRoom";
 
 export const Route = createLazyFileRoute("/dashboard/")({
   component: RouteComponent,
@@ -176,7 +178,7 @@ function HostelCard({ hostel, loading }: { hostel?: any; loading: boolean }) {
                 {orFallback(hostel?.name, "Not assigned yet")}
               </p>
               <p className="text-xs text-amber-900/70">
-                {hostel?.room ? `Room ${hostel.room}` : "Room allocation is coming soon"}
+                {hostel?.room ? String(hostel.room) : "Room allocation is coming soon"}
               </p>
             </div>
           </div>
@@ -201,14 +203,30 @@ function RouteComponent() {
     isError: statsError,
     refetch: refetchStats,
   } = useGetDashboardStats();
+  const { data: familyData, isLoading: loadingFamily } = useGetMyFamily();
+  const { data: roomData, isLoading: loadingRoom } = useGetMyRoom();
 
   const greeting = useMemo(getGreeting, []);
   const firstName = user?.fullName?.split(" ")[0];
   const latestEvents: any[] = stats?.latestEvent ?? [];
 
-  // Adjust these keys to whatever your stats endpoint returns.
-  const family = stats?.family;
-  const hostel = stats?.hostel;
+  // Pull real family allocation from /api/family/my-family (stats only returns events)
+  const family =
+    familyData?.status === "allocated" && familyData?.family
+      ? {
+          name: familyData.family.name,
+          leader: familyData.family.leader?.fullName,
+          memberCount: familyData.family.memberCount,
+        }
+      : stats?.family;
+  const hostel = roomData
+    ? {
+        name: roomData.hostelName,
+        room: roomData.roomNumber,
+        bed: roomData.bedNumber != null ? `Bed ${roomData.bedNumber}` : undefined,
+        block: [roomData.floor, roomData.block].filter(Boolean).join(" · "),
+      }
+    : stats?.hostel;
 
   return (
     <div className="flex flex-col gap-4 font-header">
@@ -263,20 +281,20 @@ function RouteComponent() {
             // The height MUST be set on ScrollArea (fixed or max) so the viewport can overflow.
               <div className="flex flex-col gap-3 pr-4">
                 {latestEvents.map((event) => (
-                  <Link to={'/dashboard/events'}>
-                  <EventCard
-                    events={event}
+                  <Link
                     key={event._id ?? event.id ?? event.eventTitle}
-                    />
-                    </Link>
+                    to="/dashboard/events"
+                  >
+                    <EventCard events={event} />
+                  </Link>
                 ))}
               </div>
           )}
         </Panel>
 
        <div className="grid gap-4 md:grid-cols-1">
-        <FamilyCard family={family} loading={loadingStats} />
-        <HostelCard hostel={hostel} loading={loadingStats} />
+        <FamilyCard family={family} loading={loadingFamily} />
+        <HostelCard hostel={hostel} loading={loadingRoom} />
       </div>
 
       </div>

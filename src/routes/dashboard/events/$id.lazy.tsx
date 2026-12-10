@@ -32,6 +32,7 @@ import {
 } from "@/features/dashboard/hooks/useRegisterEvents";
 import { useAuthUser } from "@/features/auth/hooks/useAuthUser";
 import Spinner from "@/components/Loader/Spinner";
+import { queryClient } from "@/main";
 import { customAlphabet } from "nanoid";
 
 const generateReference = customAlphabet(
@@ -187,7 +188,11 @@ function RouteComponent() {
   const { mutate: verifyCode, isPending: verifyPending } = useVerifyCode();
   const { mutate: initializePayment, isPending: paymentPending } =
     useInitalizePaymentTransaction();
-  const { data: status, isLoading: verifying } = usePaymentWebHook(trxref);
+  const {
+    data: paymentResult,
+    isLoading: verifying,
+    isError: verifyError,
+  } = usePaymentWebHook(trxref);
   const { data: user } = useAuthUser();
 
   const [tabState, setTabState] = useState("mode");
@@ -196,11 +201,25 @@ function RouteComponent() {
   const [quantity, setQuantity] = useState(1);
   const referenceRef = useRef<string | null>(null);
 
+  if (!referenceRef.current) {
+    referenceRef.current = `TXN_${generateReference()}`;
+  }
+
+  const isPaymentConfirmed =
+    paymentResult?.success === true ||
+    paymentResult?.success === "success" ||
+    paymentResult?.status === "success" ||
+    paymentResult?.status === "allocated";
+
+  const isPaymentPending = Boolean(paymentResult?.pending);
+
   useEffect(() => {
-    if (!referenceRef.current) {
-      referenceRef.current = `TXN_${generateReference()}`;
-    }
-  }, []);
+    if (!isPaymentConfirmed) return;
+    queryClient.invalidateQueries({ queryKey: ["userRegisteredEvents"] });
+    queryClient.invalidateQueries({ queryKey: ["allEvents"] });
+    queryClient.invalidateQueries({ queryKey: ["userDashboardStats"] });
+    queryClient.invalidateQueries({ queryKey: ["my-family"] });
+  }, [isPaymentConfirmed]);
 
   // ── DERIVED VALUES, MEMOIZED ──
   const unitPrice = useMemo(
@@ -231,13 +250,25 @@ function RouteComponent() {
       reference: activeRef,
       eventId: id,
       amountOfPeople: quantity,
-      fullName: user?.fullName,
+      fullName: user?.fullName ?? "",
       eventTitle: event?.eventTitle,
       eventDate: event?.eventDate,
       eventTime: event?.eventTime,
-      eventLocation: event?.eventLocation
+      eventLocation: event?.eventLocation,
     });
-  }, [paymentPending, initializePayment, user?.email, total, id, quantity, event?.eventTitle, event?.eventLocation, event?.eventDate, event?.eventTime]);
+  }, [
+    paymentPending,
+    initializePayment,
+    user?.email,
+    user?.fullName,
+    total,
+    id,
+    quantity,
+    event?.eventTitle,
+    event?.eventLocation,
+    event?.eventDate,
+    event?.eventTime,
+  ]);
 
   const handleNext = useCallback(() => {
     switch (tabState) {
@@ -319,7 +350,7 @@ function RouteComponent() {
             </div>
           )}
 
-          {!verifying && status === "success" && (
+          {!verifying && isPaymentConfirmed && (
             <div className="flex flex-col">
               <StatusScreen
                 tone="success"
@@ -338,10 +369,10 @@ function RouteComponent() {
             </div>
           )}
 
-          {!verifying && status === "failed" && (
+          {!verifying && !isPaymentConfirmed && (verifyError || isPaymentPending || paymentResult) && (
             <StatusScreen
               tone="error"
-              title="Couldn't confirm yet"
+              title={isPaymentPending ? "Payment is still processing" : "Couldn't confirm yet"}
               text="If you were charged, it may still be processing. Check back shortly or contact support."
             >
               <Link
@@ -563,7 +594,7 @@ function RouteComponent() {
               <div className="p-5">
                 <button
                   onClick={handlePayment}
-                  disabled={paymentPending || !referenceRef}
+                  disabled={paymentPending || !referenceRef.current}
                   className="h-12 w-full cursor-pointer rounded-[10px] bg-primary-main text-[14px] font-[600] text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {paymentPending

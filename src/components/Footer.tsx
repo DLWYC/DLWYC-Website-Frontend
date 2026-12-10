@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import {
   FaFacebook,
   FaInstagram,
@@ -16,8 +17,11 @@ function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-5">
               <img
-                src={`/Logo1.svg`}
+                src="/Logo1.svg"
                 alt="DLWYC Logo"
+                width={232}
+                height={56}
+                loading="lazy"
                 className="h-14 w-auto shrink-0 object-contain"
               />
             </div>
@@ -33,18 +37,18 @@ function Footer() {
             <h4 className="font-geom font-bold text-white mb-5">Quick Links</h4>
             <ul className="space-y-3">
               {[
-                { name: "About Us", href: "/about" },
-                { name: "Events", href: "/events" },
-                { name: "Gallery", href: "/gallery" },
-                { name: "Contact Us", href: "/contact" },
+                { name: "About Us", to: "/about" as const },
+                { name: "Events", to: "/events" as const },
+                { name: "Gallery", to: "/gallery" as const },
+                { name: "Contact Us", to: "/contact" as const },
               ].map((item) => (
                 <li key={item.name}>
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.to}
                     className="text-white/90 hover:text-white transition-colors text-sm font-grotesk"
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -59,12 +63,12 @@ function Footer() {
               Receive updates about fellowship, events, and opportunities to
               serve.
             </p>
-            <a
-              href="/join"
+            <Link
+              to="/workforce"
               className="inline-flex rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
             >
               Join the Workforce
-            </a>
+            </Link>
           </div>
 
           {/* Contact */}
@@ -93,6 +97,7 @@ function Footer() {
                   <a
                     key={i}
                     href="#"
+                    aria-label="Social link"
                     className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white hover:bg-blue-500 transition-all"
                   >
                     <Icon size={14} />

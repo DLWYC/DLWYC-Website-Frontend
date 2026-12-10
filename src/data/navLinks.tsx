@@ -1,11 +1,12 @@
 import {
   CalendarDays,
   // Wallet,
-  // BedDouble,
+  BedDouble,
   House,
   // BookOpen,
   UserRound,
   Ticket,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -42,16 +43,16 @@ export const NavItems: NavItem[] = [
     url: "/dashboard/codes",
     icon: Ticket,
   },
-  // {
-  //   title: "Wallets",
-  //   url: "/dashboard/wallets",
-  //   icon: Wallet,
-  // },
-  // {
-  //   title: "Accomodation",
-  //   url: "/dashboard/accomodation",
-  //   icon: BedDouble,
-  // },
+  {
+    title: "Family",
+    url: "/dashboard/family",
+    icon: Users,
+  },
+  {
+    title: "Accomodation",
+    url: "/dashboard/accomodation",
+    icon: BedDouble,
+  },
   // {
   //   title: "Resources",
   //   url: "/dashboard/resources",

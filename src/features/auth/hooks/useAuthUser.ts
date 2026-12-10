@@ -5,17 +5,10 @@ export const fetchUserQueryOptions = () => {
   return queryOptions({
     queryKey: ["authUser"],
     queryFn: async () => {
-      const token = localStorage.getItem("token");
-      // console.log("TOKEIN: ", token)
-      const user = await api.get("/user/profile", {
-        headers: {
-          authorization: `Bearer ${token}`
-        }
-      });
-      // console.log("USER: ", user)
+      const user = await api.get("/user/profile");
       return user.data;
     },
-    staleTime: Infinity,
+    staleTime: 5 * 60 * 1000,
     retry: false,
   });
 };

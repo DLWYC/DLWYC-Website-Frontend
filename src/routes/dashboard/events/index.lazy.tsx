@@ -1,7 +1,7 @@
-import { createLazyFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { createLazyFileRoute, Link } from "@tanstack/react-router";
 import { format, isToday } from "date-fns";
 import { CalendarX, RefreshCw, Search, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { EventCard } from "@/components/Cards/EventCards";
 import { TicketComponent } from "@/components/Ticket";
@@ -21,7 +21,6 @@ import {
   useGetUserRegisteredEvents,
 } from "@/features/dashboard/hooks/useFetchEvents";
 import { useFreeEventRegistration } from "@/features/dashboard/hooks/useRegisterEvents";
-import { queryClient } from "@/main";
 
 export const Route = createLazyFileRoute("/dashboard/events/")({
   component: EventsPage,
@@ -370,7 +369,6 @@ function EventDetails({ event }: { event: EventItem }) {
 /* ───────────────────────── 6. Page ───────────────────────── */
 
 function EventsPage() {
-  const router = useRouter();
   const { data, isLoading, isError, refetch } = useFetchAllEvents();
   const { data: registeredEvents } = useGetUserRegisteredEvents();
   const { data: user } = useAuthUser();
@@ -378,7 +376,7 @@ function EventsPage() {
   const [selected, setSelected] = useState<EventItem | null>(null);
   const [open, setOpen] = useState(false);
 
-  const { mutate: register, isPending, error, isSuccess } = useFreeEventRegistration(selected?._id);
+  const { mutate: register, isPending, error } = useFreeEventRegistration(selected?._id);
 
   const events: EventItem[] = useMemo(() => data?.events ?? [], [data]);
   const { query, setQuery, filter, setFilter, counts, filtered, reset } = useEventFilters(events);
@@ -386,14 +384,6 @@ function EventsPage() {
   const hasEvents = events.length > 0;
   const matchingEvent = registeredEvents?.find((r: RegisteredEvent) => r.eventId === selected?._id);
   const registered = Boolean(matchingEvent);
-
-  useEffect(() => {
-    if (!isSuccess) return;
-    (async () => {
-      await queryClient.invalidateQueries({ queryKey: ["userRegisteredEvents"] });
-      await router.invalidate();
-    })();
-  }, [isSuccess, router]);
 
   const openEvent = (event: EventItem) => {
     setSelected(event);

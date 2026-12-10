@@ -25,10 +25,11 @@ function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          poster="/pix23.jpg"
           className="w-full h-full object-cover"
         >
-          <source src="./video.mp4" type="video/mp4" />
+          <source src="/video.mp4" type="video/mp4" />
         </video>
       </div>
 

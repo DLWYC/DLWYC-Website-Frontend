@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Geom:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Lilita+One&family=Sora:wght@100..800&family=Inter:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Sacramento&family=Poppins:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Rubik+Dirt&family=Rubik+Moonrocks&family=Dosis:wght@200..800&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -82,6 +81,8 @@
   --font-sora: "Sora";
   --font-grotesk: "Space Grotesk";
   --font-header: "Geom";
+  --font-geom: "Geom";
+  --font-main: "Geom";
   --font-style: "Sacramento";
   --font-rubik: "Rubik";
   --font-poppins: "Poppins";
