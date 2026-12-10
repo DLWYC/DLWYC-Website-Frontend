@@ -91,9 +91,10 @@ function AdminLayout() {
 
             <nav className="flex gap-1.5 overflow-x-auto lg:flex-col">
               {ADMIN_NAV.map((item) => {
-                const active = item.exact
-                  ? pathname === item.to || pathname === `${item.to}/`
-                  : pathname.startsWith(item.to);
+                const active =
+                  "exact" in item && item.exact
+                    ? pathname === item.to || pathname === `${item.to}/`
+                    : pathname.startsWith(item.to);
                 return (
                   <Link
                     key={item.to}
