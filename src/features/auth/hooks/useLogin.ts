@@ -22,6 +22,7 @@ export function useLogin(redirectTo?: string) {
       return res.data;
     },
     onSuccess: async (res) => {
+      // window.localStorage.setItem("token", res?.token ?? "");
       // Warm authUser cache before navigating so dashboard beforeLoad has zero extra waterfall
       await queryClient
         .fetchQuery({ ...fetchUserQueryOptions(), staleTime: 0 })

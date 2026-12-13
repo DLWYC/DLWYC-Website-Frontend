@@ -13,7 +13,16 @@ export function useVerifyCode() {
       eventId: string;
       code: string;
     }) => {
-      const res = await api.post("/events/verify-code", { eventId, code });
+      const token = localStorage.getItem("token");
+      const res = await api.post(
+        "/events/verify-code",
+        { eventId, code },
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
       return res.data;
     },
     onSuccess: () => {
@@ -38,7 +47,16 @@ export function useFreeEventRegistration(eventId: string | undefined) {
   return useMutation({
     mutationFn: async () => {
       if (!eventId) throw new Error("Missing event ID");
-      const res = await api.post("/events/free", { eventId });
+      const token = localStorage.getItem("token");
+      const res = await api.post(
+        "/events/free",
+        { eventId },
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
       return res.data;
     },
     onSuccess: (data: any) => {
@@ -71,7 +89,16 @@ export function useInitalizePaymentTransaction() {
       eventTime: string;
       eventLocation: string;
     }) => {
-      const res = await api.post("/events/initializeTransaction", paymentRequest);
+      const token = localStorage.getItem("token");
+      const res = await api.post(
+        "/events/initializeTransaction",
+        paymentRequest,
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
       return res.data;
     },
     onSuccess: (response: {

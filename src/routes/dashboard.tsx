@@ -31,11 +31,14 @@ export const Route = createFileRoute("/dashboard")({
           throw new Error("Invalid user. Please use the normal login process.");
         }
         setAccessToken(token);
-        await context.queryClient.fetchQuery({
+        const user = await context.queryClient.fetchQuery({
           ...fetchUserQueryOptions(),
           staleTime: 0,
         });
-        throw redirect({ to: "/dashboard" });
+        if (typeof window !== "undefined") {
+          window.history.replaceState({}, "", "/dashboard");
+        }
+        return { user };
       } catch (err: any) {
         if (err && typeof err === "object" && "to" in err) {
           throw err;
