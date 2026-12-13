@@ -30,6 +30,7 @@ export function useVerifyCode() {
       queryClient.invalidateQueries({ queryKey: ["allEvents"] });
       queryClient.invalidateQueries({ queryKey: ["userDashboardStats"] });
       queryClient.invalidateQueries({ queryKey: ["my-family"] });
+      queryClient.invalidateQueries({ queryKey: ["my-room"] });
     },
     onError: (error: any) => {
       const msg =
@@ -63,6 +64,8 @@ export function useFreeEventRegistration(eventId: string | undefined) {
       queryClient.invalidateQueries({ queryKey: ["userRegisteredEvents"] });
       queryClient.invalidateQueries({ queryKey: ["allEvents"] });
       queryClient.invalidateQueries({ queryKey: ["userDashboardStats"] });
+      queryClient.invalidateQueries({ queryKey: ["my-family"] });
+      queryClient.invalidateQueries({ queryKey: ["my-room"] });
       toast.success(`Success: ${data?.message ?? "Registered"}`);
     },
     onError: (error: any) => {

@@ -77,11 +77,21 @@ export function useGetUserRegisteredEvents() {
 }
 
 export function usePaymentWebHook(reference: string) {
+  const queryClient = useQueryClient();
+
   return useQuery<PaymentVerifyResponse>({
     queryKey: ["transactionStatus", reference],
     queryFn: async () => {
       const res = await api.get(`/events/verify-payment/${encodeURIComponent(reference)}`);
-      return res.data as PaymentVerifyResponse;
+      const data = res.data as PaymentVerifyResponse;
+      if (data?.success && !data?.pending) {
+        queryClient.invalidateQueries({ queryKey: ["userRegisteredEvents"] });
+        queryClient.invalidateQueries({ queryKey: ["allEvents"] });
+        queryClient.invalidateQueries({ queryKey: ["userDashboardStats"] });
+        queryClient.invalidateQueries({ queryKey: ["my-family"] });
+        queryClient.invalidateQueries({ queryKey: ["my-room"] });
+      }
+      return data;
     },
     enabled: Boolean(reference),
     retry: false,

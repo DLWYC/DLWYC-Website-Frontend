@@ -1,5 +1,5 @@
 import { format, isToday } from "date-fns";
-import { Bookmark, Globe, Lock, Users } from "lucide-react";
+import { Bookmark, CheckCircle2, Globe, Lock, Users } from "lucide-react";
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
 
 /**
@@ -23,9 +23,10 @@ interface EventCardData {
 
 interface EventCardProps {
   events: EventCardData;
+  registrationStatus?: "Registered" | "Not registered";
 }
 
-export function EventCard({ events: event }: EventCardProps) {
+export function EventCard({ events: event, registrationStatus }: EventCardProps) {
   // Bookmarked state lives locally since the page doesn't lift it — swap
   // this for a mutation/query if you want saves to persist server-side.
   const [saved, setSaved] = useState(false);
@@ -134,29 +135,44 @@ export function EventCard({ events: event }: EventCardProps) {
         </p>
 
         <div className="flex items-end justify-between gap-3">
-          <div className="flex-1">
-            <div className="flex items-center justify-between text-[11px] text-primary/50">
-              <span className="flex items-center gap-1">
-                <Users className="h-3 w-3" />
-                {event.registeredCount}/{event.eventCapacity}
-              </span>
-              <span>
-                {eventFull
-                  ? "Sold Out"
-                  : nearlyFull
-                    ? "almost full"
-                    : `${pct}%`}
-              </span>
+          {registrationStatus ? (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
+                registrationStatus === "Registered"
+                  ? "bg-emerald-100 text-emerald-800"
+                  : "bg-slate-100 text-slate-600"
+              }`}
+            >
+              {registrationStatus === "Registered" && (
+                <CheckCircle2 className="h-3.5 w-3.5" />
+              )}
+              {registrationStatus}
+            </span>
+          ) : (
+            <div className="flex-1">
+              <div className="flex items-center justify-between text-[11px] text-primary/50">
+                <span className="flex items-center gap-1">
+                  <Users className="h-3 w-3" />
+                  {event.registeredCount}/{event.eventCapacity}
+                </span>
+                <span>
+                  {eventFull
+                    ? "Sold Out"
+                    : nearlyFull
+                      ? "almost full"
+                      : `${pct}%`}
+                </span>
+              </div>
+              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-primary-main/10">
+                <div
+                  className={`h-full rounded-full transition-all ${
+                    nearlyFull ? "bg-reddish" : "bg-primary-main"
+                  }`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
             </div>
-            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-primary-main/10">
-              <div
-                className={`h-full rounded-full transition-all ${
-                  nearlyFull ? "bg-reddish" : "bg-primary-main"
-                }`}
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-          </div>
+          )}
 
           <span
             className={`inline-flex shrink-0 -rotate-3 items-center gap-1 whitespace-nowrap rounded-[4px] border border-dashed px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${

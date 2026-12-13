@@ -11,6 +11,7 @@ import { useAuthUser } from "@/features/auth/hooks/useAuthUser";
 import { useGetDashboardStats } from "@/features/dashboard/hooks/useGetDashhboardStats";
 import { useGetMyFamily } from "@/features/dashboard/hooks/useGetMyFamily";
 import { useGetMyRoom } from "@/features/dashboard/hooks/useGetMyRoom";
+import { useGetUserRegisteredEvents } from "@/features/dashboard/hooks/useFetchEvents";
 
 export const Route = createLazyFileRoute("/dashboard/")({
   component: RouteComponent,
@@ -205,10 +206,27 @@ function RouteComponent() {
   } = useGetDashboardStats();
   const { data: familyData, isLoading: loadingFamily } = useGetMyFamily();
   const { data: roomData, isLoading: loadingRoom } = useGetMyRoom();
+  const { data: registeredEvents = [] } = useGetUserRegisteredEvents();
 
   const greeting = useMemo(getGreeting, []);
   const firstName = user?.fullName?.split(" ")[0];
-  const latestEvents: any[] = stats?.latestEvent ?? [];
+  const latestEvents: any[] = useMemo(() => {
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    return (stats?.latestEvent ?? []).filter(
+      (ev: any) => !ev?.eventDate || new Date(ev.eventDate) >= startOfToday,
+    );
+  }, [stats?.latestEvent]);
+
+  const registeredEventIds = useMemo(
+    () =>
+      new Set(
+        (registeredEvents as any[])
+          .filter((e) => e?.registrationStatus)
+          .map((e) => String(e.eventId)),
+      ),
+    [registeredEvents],
+  );
 
   // Pull real family allocation from /api/family/my-family (stats only returns events)
   const family =
@@ -285,7 +303,14 @@ function RouteComponent() {
                     key={event._id ?? event.id ?? event.eventTitle}
                     to="/dashboard/events"
                   >
-                    <EventCard events={event} />
+                    <EventCard
+                      events={event}
+                      registrationStatus={
+                        registeredEventIds.has(String(event._id ?? event.id))
+                          ? "Registered"
+                          : "Not registered"
+                      }
+                    />
                   </Link>
                 ))}
               </div>
