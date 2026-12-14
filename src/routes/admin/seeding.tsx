@@ -98,7 +98,7 @@ function AdminSeedingPage() {
         <section className="flex flex-col justify-between rounded-3xl border border-black/5 bg-white p-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0b] text-[#b6f23a]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-main/10 text-primary-main">
                 <BedDouble className="h-5 w-5" />
               </span>
               {hostelSummary.data?.summary.seeded && (
@@ -164,7 +164,7 @@ function AdminSeedingPage() {
             type="button"
             onClick={handleSeedHostels}
             disabled={!selectedEventId || seedHostels.isPending}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b0b0b] py-3 text-sm font-medium text-white hover:bg-[#0b0b0b]/90 disabled:opacity-50"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-50"
           >
             <Sprout className="h-4 w-4" />
             {seedHostels.isPending ? "Seeding Hostels..." : "Seed Hostels"}
@@ -220,7 +220,7 @@ function AdminSeedingPage() {
             type="button"
             onClick={handleSeedFamilies}
             disabled={!selectedEventId || seedFamilies.isPending}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b0b0b] py-3 text-sm font-medium text-white hover:bg-[#0b0b0b]/90 disabled:opacity-50"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-50"
           >
             <Sprout className="h-4 w-4" />
             {seedFamilies.isPending ? "Seeding Families..." : "Seed Families"}

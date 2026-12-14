@@ -210,6 +210,36 @@ export async function downloadRegistrationsCsv(eventId?: string) {
   window.URL.revokeObjectURL(objectUrl);
 }
 
+export async function downloadFamilyMembersCsv(options: {
+  eventId?: string;
+  familyId?: string;
+  familyName?: string;
+}) {
+  const { eventId, familyId, familyName } = options;
+  const url = familyId
+    ? `/admin/families/${familyId}/export`
+    : "/admin/families/export";
+  const res = await adminApi.get(url, {
+    params: !familyId && eventId ? { eventId } : undefined,
+    responseType: "blob",
+  });
+  const blob = new Blob([res.data], { type: "text/csv;charset=utf-8;" });
+  const objectUrl = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = objectUrl;
+  const safeName = (familyName || "camp-families")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  a.download = familyId
+    ? `${safeName || `family-${familyId}`}-members.csv`
+    : "camp-families-members.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.URL.revokeObjectURL(objectUrl);
+}
+
 export function useHostelsSummary(eventId?: string | null) {
   return useQuery({
     queryKey: ["admin-seed-hostels", eventId],

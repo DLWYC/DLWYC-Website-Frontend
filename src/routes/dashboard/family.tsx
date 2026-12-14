@@ -69,7 +69,10 @@ function FamilyPage() {
   }
 
   const name = family?.family?.name ?? "Your family";
-  const members = family?.family?.members ?? [];
+  const rawMembers = family?.family?.members ?? [];
+  const members = [...rawMembers].sort((a: any, b: any) =>
+    a?.isMe === b?.isMe ? 0 : a?.isMe ? -1 : 1,
+  );
 
   return (
     <div className="flex w-full flex-col gap-4 font-sora">

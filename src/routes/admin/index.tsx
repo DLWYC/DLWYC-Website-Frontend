@@ -25,7 +25,7 @@ function StatCard({
   subtext?: string;
 }) {
   return (
-    <div className="rounded-3xl border border-black/5 bg-white p-5">
+    <div className="rounded-2xl border border-black/5 bg-white p-4 sm:p-5">
       <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary-main/10 text-primary-main">
         {icon}
       </div>
@@ -47,14 +47,14 @@ function AdminDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-6">
-        <Skeleton className="h-10 w-64 rounded-xl" />
+      <div className="space-y-5" aria-busy="true">
+        <Skeleton className="h-28 w-full rounded-2xl" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-36 rounded-3xl" />
+            <Skeleton key={i} className="h-32 rounded-2xl" />
           ))}
         </div>
-        <Skeleton className="h-72 rounded-3xl" />
+        <Skeleton className="h-72 rounded-2xl" />
       </div>
     );
   }
@@ -66,7 +66,7 @@ function AdminDashboardPage() {
         <button
           type="button"
           onClick={() => refetch()}
-          className="mt-4 rounded-full bg-[#0b0b0b] px-5 py-2 text-sm text-white"
+          className="mt-4 rounded-full bg-primary px-5 py-2 text-sm text-white hover:bg-primary/90"
         >
           Retry
         </button>
@@ -81,12 +81,12 @@ function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-4 rounded-2xl bg-primary p-5 text-white sm:flex-row sm:items-end sm:justify-between sm:p-7">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Admin Overview
           </h1>
-          <p className="font-grotesk text-sm text-muted-foreground">
+          <p className="mt-1 font-grotesk text-sm text-white/75">
             Live statistics for campers, events, archdeaconries, families, and
             hostel spaces.
           </p>
@@ -94,13 +94,13 @@ function AdminDashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             to="/admin/users"
-            className="rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium hover:bg-black/5"
+            className="rounded-full bg-white/15 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/25"
           >
             Browse Users
           </Link>
           <Link
             to="/admin/events"
-            className="rounded-full bg-[#0b0b0b] px-4 py-2 text-xs font-medium text-white"
+            className="rounded-full bg-white px-4 py-2 text-xs font-medium text-primary transition-colors hover:bg-white/90"
           >
             Manage Events
           </Link>
@@ -136,10 +136,10 @@ function AdminDashboardPage() {
       </section>
 
       {/* Archdeaconry Breakdown */}
-      <section className="rounded-3xl border border-black/5 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-black/5 bg-white p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0b0b0b] text-[#b6f23a]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-main/10 text-primary-main">
               <Building2 className="h-4 w-4" />
             </span>
             <div>
@@ -172,9 +172,9 @@ function AdminDashboardPage() {
                       {arch.count}
                     </span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-primary-main/15">
                     <div
-                      className="h-full rounded-full bg-[#0b0b0b]"
+                      className="h-full rounded-full bg-primary-main"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

@@ -63,7 +63,7 @@ function AdminSubEventPage() {
         <button
           type="button"
           onClick={() => refetch()}
-          className="mt-3 rounded-full bg-[#0b0b0b] px-4 py-2 text-xs text-white"
+          className="mt-3 rounded-full bg-primary px-4 py-2 text-xs text-white hover:bg-primary/90"
         >
           Retry
         </button>
@@ -100,7 +100,7 @@ function AdminSubEventPage() {
             type="button"
             onClick={() => handleExport("event")}
             disabled={exporting !== null}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0b] px-4 py-2 text-xs font-medium text-white hover:bg-[#0b0b0b]/90 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-white hover:bg-primary/90 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
             {exporting === "event" ? "Exporting..." : "Export This Event (CSV)"}
@@ -225,7 +225,7 @@ function AdminSubEventPage() {
                 type="button"
                 disabled={page >= pagination.totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-full bg-[#0b0b0b] px-3.5 py-1.5 text-white disabled:opacity-40"
+                className="rounded-full bg-primary px-3.5 py-1.5 text-white hover:bg-primary/90 disabled:opacity-40"
               >
                 Next
               </button>

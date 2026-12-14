@@ -219,6 +219,7 @@ function RouteComponent() {
     queryClient.invalidateQueries({ queryKey: ["allEvents"] });
     queryClient.invalidateQueries({ queryKey: ["userDashboardStats"] });
     queryClient.invalidateQueries({ queryKey: ["my-family"] });
+    queryClient.invalidateQueries({ queryKey: ["my-room"] });
   }, [isPaymentConfirmed]);
 
   // ── DERIVED VALUES, MEMOIZED ──
@@ -238,10 +239,13 @@ function RouteComponent() {
   );
 
   const handlePayment = useCallback(() => {
-    const activeRef = referenceRef.current;
-    if (paymentPending || !activeRef || !user?.email) {
+    if (paymentPending || !user?.email) {
       return;
     } // guards the double-click race
+
+    // Generate a fresh reference per attempt so retries never collide with a failed/abandoned PaymentIntent
+    const activeRef = `TXN_${generateReference()}`;
+    referenceRef.current = activeRef;
 
 
     initializePayment({

@@ -1,4 +1,9 @@
-import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { adminApi, getStoredAdminToken, setAdminToken } from "../api/adminApi";
 
 export type AdminUser = {
@@ -32,6 +37,10 @@ export const fetchAdminQueryOptions = () =>
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
+
+export function useAdminAuth() {
+  return useQuery(fetchAdminQueryOptions());
+}
 
 export function useAdminLogin() {
   const qc = useQueryClient();

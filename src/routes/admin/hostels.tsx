@@ -70,7 +70,7 @@ function AdminHostelsPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <Select
             value={genderFilter}
             onValueChange={(v: "ALL" | "Male" | "Female") => {
@@ -78,7 +78,7 @@ function AdminHostelsPage() {
               setSelectedRoomId(null);
             }}
           >
-            <SelectTrigger className="w-36 rounded-full bg-white">
+            <SelectTrigger className="w-full rounded-full bg-white sm:w-36">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -95,7 +95,7 @@ function AdminHostelsPage() {
               setSelectedRoomId(null);
             }}
           >
-            <SelectTrigger className="w-56 rounded-full bg-white">
+            <SelectTrigger className="w-full rounded-full bg-white sm:w-56">
               <SelectValue placeholder="Select Event" />
             </SelectTrigger>
             <SelectContent>
@@ -134,7 +134,7 @@ function AdminHostelsPage() {
                     type="button"
                     onClick={() => setSelectedRoomId(room._id)}
                     className={`flex w-full items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left text-sm transition-colors ${
-                      active ? "bg-[#0b0b0b] text-white" : "hover:bg-black/5"
+                      active ? "bg-primary text-white" : "hover:bg-primary-main/10"
                     }`}
                   >
                     <div className="min-w-0">
@@ -156,7 +156,7 @@ function AdminHostelsPage() {
                       <span
                         className={`shrink-0 rounded-full px-2 py-0.5 font-grotesk text-xs ${
                           active
-                            ? "bg-[#b6f23a] text-black"
+                            ? "bg-white text-primary"
                             : "bg-black/5 text-muted-foreground"
                         }`}
                       >
@@ -182,10 +182,10 @@ function AdminHostelsPage() {
               </div>
             ) : (
               <>
-                <div className="rounded-3xl bg-[#0b0b0b] p-6 text-white">
+                <div className="rounded-2xl bg-primary p-5 text-white sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="font-grotesk text-xs text-white/60">
+                      <p className="font-grotesk text-xs text-white/70">
                         {detailQuery.data.room.hostelName} ·{" "}
                         {detailQuery.data.room.floor || "Ground Floor"}
                         {detailQuery.data.room.direction
@@ -193,13 +193,13 @@ function AdminHostelsPage() {
                           : ""}
                       </p>
                       <h2 className="mt-1 flex items-center gap-2 text-2xl font-semibold">
-                        <Building2 className="h-5 w-5 text-[#b6f23a]" />
+                        <Building2 className="h-5 w-5 text-white/90" />
                         {detailQuery.data.room.roomName}
                       </h2>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 font-grotesk text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 font-grotesk text-xs">
                         <BedDouble className="h-3.5 w-3.5" />
                         {detailQuery.data.room.occupiedCount} /{" "}
                         {detailQuery.data.room.capacity} beds
@@ -207,10 +207,10 @@ function AdminHostelsPage() {
                       <span
                         className={`rounded-full px-3 py-1.5 font-grotesk text-xs font-medium ${
                           detailQuery.data.room.status === "RESERVED"
-                            ? "bg-amber-400 text-black"
+                            ? "bg-amber-200 text-amber-950"
                             : detailQuery.data.room.status === "FULL"
-                              ? "bg-red-400 text-black"
-                              : "bg-[#b6f23a] text-black"
+                              ? "bg-red-200 text-red-950"
+                              : "bg-emerald-200 text-emerald-950"
                         }`}
                       >
                         {detailQuery.data.room.status}

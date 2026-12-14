@@ -288,7 +288,15 @@ function EventFooter({ event, registered, isPending, hasError, onRegister }: Foo
 
   return (
     <DrawerFooter className="shrink-0 gap-2 bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
-      {isFull(event) ? (
+      {event.eventType === "Free" && isFull(event) ? (
+        <Button
+          type="button"
+          disabled
+          className={`${base} cursor-not-allowed bg-red-600 text-white opacity-90 hover:bg-red-600 disabled:opacity-90`}
+        >
+          Event full
+        </Button>
+      ) : isFull(event) ? (
         <Link to={event._id} className={`${base} bg-gray-500`}>
           Event full – enter code if available
         </Link>

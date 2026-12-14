@@ -5,12 +5,7 @@ export const fetchUserQueryOptions = () => {
   return queryOptions({
     queryKey: ["authUser"],
     queryFn: async () => {
-      const token = localStorage.getItem("token");
-      const user = await api.get("/user/profile", {
-        headers: {
-          authorization: `Bearer ${token}`,
-        },
-      });
+      const user = await api.get("/user/profile");
       return user.data;
     },
     staleTime: 5 * 60 * 1000,

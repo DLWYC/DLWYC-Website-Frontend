@@ -144,7 +144,7 @@ function AdminUsersPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-3xl border border-black/5 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-black/5 bg-white">
         {isLoading ? (
           <div className="space-y-3 p-5">
             {[0, 1, 2, 3, 4].map((i) => (
@@ -157,7 +157,7 @@ function AdminUsersPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="mt-3 rounded-full bg-[#0b0b0b] px-4 py-2 text-xs text-white"
+              className="mt-3 rounded-full bg-primary px-4 py-2 text-xs text-white hover:bg-primary/90"
             >
               Retry
             </button>
@@ -256,7 +256,7 @@ function AdminUsersPage() {
                 type="button"
                 disabled={page >= pagination.totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-full bg-[#0b0b0b] px-3.5 py-1.5 font-medium text-white disabled:opacity-40"
+                className="rounded-full bg-primary px-3.5 py-1.5 font-medium text-white hover:bg-primary/90 disabled:opacity-40"
               >
                 Next
               </button>
@@ -291,7 +291,7 @@ function AdminUsersPage() {
                 </div>
               </DialogHeader>
 
-              <dl className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-[#f9fafb] p-4 text-sm">
+              <dl className="mt-4 grid grid-cols-1 gap-3 rounded-2xl bg-[#f9fafb] p-4 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="font-grotesk text-xs text-muted-foreground">
                     Email

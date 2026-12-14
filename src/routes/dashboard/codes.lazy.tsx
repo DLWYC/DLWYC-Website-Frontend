@@ -123,6 +123,11 @@ function ViewPayment() {
   const { data, isLoading, isFetching, isError, error, refetch } =
     useFetchMemberCodes(eventId);
 
+  const paidEvents = useMemo(
+    () => (events?.events ?? []).filter((ev: any) => ev?.eventType === "Paid"),
+    [events?.events],
+  );
+
   const rows: MemberRecord[] = useMemo(() => {
     if (Array.isArray(data)) return data;
     const nested = (data as any)?.codes;
@@ -371,7 +376,7 @@ function ViewPayment() {
               <option value="">
                 {eventsLoading ? "Loading events…" : "Select an event"}
               </option>
-              {events?.events?.map((ev: any) => (
+              {paidEvents.map((ev: any) => (
                 <option key={ev._id} value={ev._id}>
                   {ev.eventTitle}
                 </option>

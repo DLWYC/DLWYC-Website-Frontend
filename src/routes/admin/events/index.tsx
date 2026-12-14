@@ -117,7 +117,7 @@ function AdminEventsPage() {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0b] px-4 py-2 text-xs font-medium text-white hover:bg-[#0b0b0b]/90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-white hover:bg-primary/90"
           >
             <Plus className="h-3.5 w-3.5" />
             Create Event
@@ -137,7 +137,7 @@ function AdminEventsPage() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="mt-3 rounded-full bg-[#0b0b0b] px-4 py-2 text-xs text-white"
+            className="mt-3 rounded-full bg-primary px-4 py-2 text-xs text-white hover:bg-primary/90"
           >
             Retry
           </button>
@@ -198,7 +198,7 @@ function AdminEventsPage() {
                 <Link
                   to="/admin/events/$eventId"
                   params={{ eventId: ev._id }}
-                  className="rounded-full bg-[#0b0b0b] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#0b0b0b]/90"
+                  className="rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-white hover:bg-primary/90"
                 >
                   View Registrants
                 </Link>
@@ -226,7 +226,7 @@ function AdminEventsPage() {
               type="button"
               disabled={page >= pagination.totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="rounded-full bg-[#0b0b0b] px-3.5 py-1.5 text-white disabled:opacity-40"
+              className="rounded-full bg-primary px-3.5 py-1.5 text-white hover:bg-primary/90 disabled:opacity-40"
             >
               Next
             </button>
@@ -254,7 +254,7 @@ function AdminEventsPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>Date</Label>
                 <Input
@@ -291,7 +291,7 @@ function AdminEventsPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label>Event Type</Label>
                 <Select
@@ -367,7 +367,7 @@ function AdminEventsPage() {
             <button
               type="submit"
               disabled={createEvent.isPending}
-              className="w-full rounded-full bg-[#0b0b0b] py-2.5 text-sm font-medium text-white hover:bg-[#0b0b0b]/90 disabled:opacity-50"
+              className="w-full rounded-full bg-primary py-2.5 text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-50"
             >
               {createEvent.isPending ? "Creating..." : "Create Event"}
             </button>

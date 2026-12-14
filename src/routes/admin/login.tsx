@@ -34,7 +34,7 @@ function AdminLoginPage() {
       <div className="w-full max-w-md rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 flex items-center justify-between">
           <img src={Logo} alt="DLWYC" className="h-9 w-auto" />
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#0b0b0b] px-3 py-1 font-grotesk text-xs font-medium text-[#b6f23a]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary-main/10 px-3 py-1 font-grotesk text-xs font-medium text-primary-main">
             <ShieldCheck className="h-3.5 w-3.5" />
             Admin Portal
           </span>
@@ -75,7 +75,7 @@ function AdminLoginPage() {
           <Button
             type="submit"
             disabled={login.isPending}
-            className="w-full rounded-full bg-[#0b0b0b] py-5 text-white hover:bg-[#0b0b0b]/90"
+            className="w-full rounded-full bg-primary py-5 text-white hover:bg-primary/90"
           >
             {login.isPending ? "Signing in..." : "Sign in"}
           </Button>

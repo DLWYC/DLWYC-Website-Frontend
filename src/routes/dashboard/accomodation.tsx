@@ -66,11 +66,11 @@ function Fact({
   value?: unknown;
 }) {
   return (
-    <div className="rounded-3xl border border-black/5 bg-white p-4 sm:p-5">
+    <div className="rounded-2xl border border-black/5 bg-white p-4 sm:p-5">
       <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary-main/10 text-primary-main">
         {icon}
       </div>
-      <p className="font-grotesk text-xs uppercase tracking-wide text-muted-foreground">
+      <p className=" text-[11px] uppercase tracking-wide text-muted-foreground">
         {label}
       </p>
       {isEmpty(value) ? (
@@ -78,7 +78,7 @@ function Fact({
           Coming soon
         </span>
       ) : (
-        <p className="mt-0.5 truncate text-[28px] font-semibold leading-tight">
+        <p className="mt-0.5 truncate text-[18px] font-semibold leading-tight">
           {String(value)}
         </p>
       )}
@@ -88,7 +88,7 @@ function Fact({
 
 function RoommateCard({ mate }: { mate: Roommate }) {
   return (
-    <article className="flex flex-col gap-4 rounded-3xl border border-black/5 bg-white p-5 transition-shadow hover:shadow-md">
+    <article className="flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-5 transition-shadow hover:shadow-md">
       <div className="flex items-center gap-3">
         <Avatar person={mate} />
         <div className="min-w-0">
@@ -143,7 +143,7 @@ function Message({
   image?: boolean;
 }) {
   return (
-    <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-black/10 bg-white/60 p-8 text-center">
+    <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-black/10 bg-white p-8 text-center">
       {image && <img src={NotFound} alt="" width={90} height={90} />}
       <p className="text-lg font-medium">{title}</p>
       <p className="max-w-[360px] text-[13px] text-muted-foreground">{text}</p>
@@ -187,7 +187,7 @@ function AccommodationPage() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="rounded-full bg-black px-5 py-2 text-[13px] text-white"
+              className="rounded-full bg-primary px-5 py-2 text-[13px] text-white hover:bg-primary/90"
             >
               Try again
             </button>
@@ -201,7 +201,7 @@ function AccommodationPage() {
         <Message
           image
           title="No room assigned yet"
-          text="Your hostel and room allocation is coming soon. Check back later."
+          text="Your hostel and room allocation will be available once your registration is paid and confirmed."
           action={
             <Link
               to="/dashboard"
@@ -217,13 +217,13 @@ function AccommodationPage() {
     return (
       <>
         {/* Hostel banner */}
-        <section className="flex items-center gap-3 rounded-[28px] bg-[#0b0b0b] p-5 text-white sm:p-6">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#b6f23a] text-black">
+        <section className="flex items-center gap-4 rounded-2xl bg-primary p-5 text-white sm:p-6">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
             <Building2 className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="font-grotesk text-xs text-white/60">Hostel</p>
-            <p className="truncate text-xl font-medium">
+            <p className="font-grotesk text-xs text-white/70">Hostel</p>
+            <p className="truncate text-xl font-semibold">
               {room.hostelName ?? "Not available"}
             </p>
           </div>
@@ -283,7 +283,7 @@ function AccommodationPage() {
   };
 
   return (
-    <div className="mx-auto flex max-w-[1100px] flex-col gap-6 font-header">
+    <div className="mx-auto flex max-w-[1100px] px-4 py-3 flex-col gap-6 font-header">
       <header className="space-y-2">
         <h1 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-[40px]">
           Your room

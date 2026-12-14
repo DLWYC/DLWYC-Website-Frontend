@@ -13,16 +13,7 @@ export function useVerifyCode() {
       eventId: string;
       code: string;
     }) => {
-      const token = localStorage.getItem("token");
-      const res = await api.post(
-        "/events/verify-code",
-        { eventId, code },
-        {
-          headers: {
-            authorization: `Bearer ${token}`,
-          },
-        },
-      );
+      const res = await api.post("/events/verify-code", { eventId, code });
       return res.data;
     },
     onSuccess: () => {
@@ -48,16 +39,7 @@ export function useFreeEventRegistration(eventId: string | undefined) {
   return useMutation({
     mutationFn: async () => {
       if (!eventId) throw new Error("Missing event ID");
-      const token = localStorage.getItem("token");
-      const res = await api.post(
-        "/events/free",
-        { eventId },
-        {
-          headers: {
-            authorization: `Bearer ${token}`,
-          },
-        },
-      );
+      const res = await api.post("/events/free", { eventId });
       return res.data;
     },
     onSuccess: (data: any) => {
@@ -92,16 +74,7 @@ export function useInitalizePaymentTransaction() {
       eventTime: string;
       eventLocation: string;
     }) => {
-      const token = localStorage.getItem("token");
-      const res = await api.post(
-        "/events/initializeTransaction",
-        paymentRequest,
-        {
-          headers: {
-            authorization: `Bearer ${token}`,
-          },
-        },
-      );
+      const res = await api.post("/events/initializeTransaction", paymentRequest);
       return res.data;
     },
     onSuccess: (response: {
@@ -110,6 +83,8 @@ export function useInitalizePaymentTransaction() {
       const authUrl = response?.data?.data?.authorization_url;
       if (authUrl) {
         window.location.href = authUrl;
+      } else {
+        toast.error("Unable to start payment checkout. Please try again.");
       }
     },
     onError: (error: any) => {
