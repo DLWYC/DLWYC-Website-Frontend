@@ -20,6 +20,7 @@ function RootLayout() {
   const showChrome =
     !pathname.startsWith("/dashboard") &&
     !pathname.startsWith("/admin") &&
+    !pathname.startsWith("/registration-unit") &&
     pathname !== "/signup" &&
     pathname !== "/login";
 

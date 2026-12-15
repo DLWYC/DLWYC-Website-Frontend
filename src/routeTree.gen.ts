@@ -12,6 +12,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkforceRouteImport } from './routes/workforce'
+import { Route as RegistrationUnitRouteImport } from './routes/registration-unit'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -22,14 +23,18 @@ import { Route as ArchdeaconLeadersRouteImport } from './routes/archdeacon-leade
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RegistrationUnitIndexRouteImport } from './routes/registration-unit/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as RegistrationUnitLoginRouteImport } from './routes/registration-unit/login'
 import { Route as DashboardFamilyRouteImport } from './routes/dashboard/family'
 import { Route as DashboardAccomodationRouteImport } from './routes/dashboard/accomodation'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdminSeedingRouteImport } from './routes/admin/seeding'
+import { Route as AdminRegistrationUnitRouteImport } from './routes/admin/registration-unit'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminHostelsRouteImport } from './routes/admin/hostels'
 import { Route as AdminFamiliesRouteImport } from './routes/admin/families'
+import { Route as AdminDefaultersRouteImport } from './routes/admin/defaulters'
 import { Route as AdminEventsIndexRouteImport } from './routes/admin/events/index'
 import { Route as DashboardEventsIdRouteImport } from './routes/dashboard/events/$id'
 import { Route as AdminEventsEventIdRouteImport } from './routes/admin/events/$eventId'
@@ -65,6 +70,11 @@ const ForgotPasswordLazyRoute = ForgotPasswordLazyRouteImport.update({
 const WorkforceRoute = WorkforceRouteImport.update({
   id: '/workforce',
   path: '/workforce',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistrationUnitRoute = RegistrationUnitRouteImport.update({
+  id: '/registration-unit',
+  path: '/registration-unit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -124,6 +134,11 @@ const DashboardIndexLazyRoute = DashboardIndexLazyRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/index.lazy').then((d) => d.Route),
 )
+const RegistrationUnitIndexRoute = RegistrationUnitIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RegistrationUnitRoute,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -143,6 +158,11 @@ const DashboardCodesLazyRoute = DashboardCodesLazyRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/codes.lazy').then((d) => d.Route),
 )
+const RegistrationUnitLoginRoute = RegistrationUnitLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => RegistrationUnitRoute,
+} as any)
 const DashboardFamilyRoute = DashboardFamilyRouteImport.update({
   id: '/family',
   path: '/family',
@@ -163,6 +183,11 @@ const AdminSeedingRoute = AdminSeedingRouteImport.update({
   path: '/seeding',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminRegistrationUnitRoute = AdminRegistrationUnitRouteImport.update({
+  id: '/registration-unit',
+  path: '/registration-unit',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -176,6 +201,11 @@ const AdminHostelsRoute = AdminHostelsRouteImport.update({
 const AdminFamiliesRoute = AdminFamiliesRouteImport.update({
   id: '/families',
   path: '/families',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDefaultersRoute = AdminDefaultersRouteImport.update({
+  id: '/defaulters',
+  path: '/defaulters',
   getParentRoute: () => AdminRoute,
 } as any)
 const DashboardEventsIndexLazyRoute =
@@ -215,20 +245,25 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
   '/login': typeof LoginRoute
+  '/registration-unit': typeof RegistrationUnitRouteWithChildren
   '/workforce': typeof WorkforceRoute
   '/forgotPassword': typeof ForgotPasswordLazyRoute
   '/resetPassword': typeof ResetPasswordLazyRoute
   '/signup': typeof SignupLazyRoute
+  '/admin/defaulters': typeof AdminDefaultersRoute
   '/admin/families': typeof AdminFamiliesRoute
   '/admin/hostels': typeof AdminHostelsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/registration-unit': typeof AdminRegistrationUnitRoute
   '/admin/seeding': typeof AdminSeedingRoute
   '/admin/users': typeof AdminUsersRoute
   '/dashboard/accomodation': typeof DashboardAccomodationRoute
   '/dashboard/family': typeof DashboardFamilyRoute
+  '/registration-unit/login': typeof RegistrationUnitLoginRoute
   '/dashboard/codes': typeof DashboardCodesLazyRoute
   '/dashboard/settings': typeof DashboardSettingsLazyRoute
   '/admin/': typeof AdminIndexRoute
+  '/registration-unit/': typeof RegistrationUnitIndexRoute
   '/dashboard/': typeof DashboardIndexLazyRoute
   '/admin/events/$eventId': typeof AdminEventsEventIdRoute
   '/dashboard/events/$id': typeof DashboardEventsIdRoute
@@ -248,16 +283,20 @@ export interface FileRoutesByTo {
   '/forgotPassword': typeof ForgotPasswordLazyRoute
   '/resetPassword': typeof ResetPasswordLazyRoute
   '/signup': typeof SignupLazyRoute
+  '/admin/defaulters': typeof AdminDefaultersRoute
   '/admin/families': typeof AdminFamiliesRoute
   '/admin/hostels': typeof AdminHostelsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/registration-unit': typeof AdminRegistrationUnitRoute
   '/admin/seeding': typeof AdminSeedingRoute
   '/admin/users': typeof AdminUsersRoute
   '/dashboard/accomodation': typeof DashboardAccomodationRoute
   '/dashboard/family': typeof DashboardFamilyRoute
+  '/registration-unit/login': typeof RegistrationUnitLoginRoute
   '/dashboard/codes': typeof DashboardCodesLazyRoute
   '/dashboard/settings': typeof DashboardSettingsLazyRoute
   '/admin': typeof AdminIndexRoute
+  '/registration-unit': typeof RegistrationUnitIndexRoute
   '/dashboard': typeof DashboardIndexLazyRoute
   '/admin/events/$eventId': typeof AdminEventsEventIdRoute
   '/dashboard/events/$id': typeof DashboardEventsIdRoute
@@ -276,20 +315,25 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
   '/login': typeof LoginRoute
+  '/registration-unit': typeof RegistrationUnitRouteWithChildren
   '/workforce': typeof WorkforceRoute
   '/forgotPassword': typeof ForgotPasswordLazyRoute
   '/resetPassword': typeof ResetPasswordLazyRoute
   '/signup': typeof SignupLazyRoute
+  '/admin/defaulters': typeof AdminDefaultersRoute
   '/admin/families': typeof AdminFamiliesRoute
   '/admin/hostels': typeof AdminHostelsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/registration-unit': typeof AdminRegistrationUnitRoute
   '/admin/seeding': typeof AdminSeedingRoute
   '/admin/users': typeof AdminUsersRoute
   '/dashboard/accomodation': typeof DashboardAccomodationRoute
   '/dashboard/family': typeof DashboardFamilyRoute
+  '/registration-unit/login': typeof RegistrationUnitLoginRoute
   '/dashboard/codes': typeof DashboardCodesLazyRoute
   '/dashboard/settings': typeof DashboardSettingsLazyRoute
   '/admin/': typeof AdminIndexRoute
+  '/registration-unit/': typeof RegistrationUnitIndexRoute
   '/dashboard/': typeof DashboardIndexLazyRoute
   '/admin/events/$eventId': typeof AdminEventsEventIdRoute
   '/dashboard/events/$id': typeof DashboardEventsIdRoute
@@ -309,20 +353,25 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/leadership'
     | '/login'
+    | '/registration-unit'
     | '/workforce'
     | '/forgotPassword'
     | '/resetPassword'
     | '/signup'
+    | '/admin/defaulters'
     | '/admin/families'
     | '/admin/hostels'
     | '/admin/login'
+    | '/admin/registration-unit'
     | '/admin/seeding'
     | '/admin/users'
     | '/dashboard/accomodation'
     | '/dashboard/family'
+    | '/registration-unit/login'
     | '/dashboard/codes'
     | '/dashboard/settings'
     | '/admin/'
+    | '/registration-unit/'
     | '/dashboard/'
     | '/admin/events/$eventId'
     | '/dashboard/events/$id'
@@ -342,16 +391,20 @@ export interface FileRouteTypes {
     | '/forgotPassword'
     | '/resetPassword'
     | '/signup'
+    | '/admin/defaulters'
     | '/admin/families'
     | '/admin/hostels'
     | '/admin/login'
+    | '/admin/registration-unit'
     | '/admin/seeding'
     | '/admin/users'
     | '/dashboard/accomodation'
     | '/dashboard/family'
+    | '/registration-unit/login'
     | '/dashboard/codes'
     | '/dashboard/settings'
     | '/admin'
+    | '/registration-unit'
     | '/dashboard'
     | '/admin/events/$eventId'
     | '/dashboard/events/$id'
@@ -369,20 +422,25 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/leadership'
     | '/login'
+    | '/registration-unit'
     | '/workforce'
     | '/forgotPassword'
     | '/resetPassword'
     | '/signup'
+    | '/admin/defaulters'
     | '/admin/families'
     | '/admin/hostels'
     | '/admin/login'
+    | '/admin/registration-unit'
     | '/admin/seeding'
     | '/admin/users'
     | '/dashboard/accomodation'
     | '/dashboard/family'
+    | '/registration-unit/login'
     | '/dashboard/codes'
     | '/dashboard/settings'
     | '/admin/'
+    | '/registration-unit/'
     | '/dashboard/'
     | '/admin/events/$eventId'
     | '/dashboard/events/$id'
@@ -401,6 +459,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   LeadershipRoute: typeof LeadershipRoute
   LoginRoute: typeof LoginRoute
+  RegistrationUnitRoute: typeof RegistrationUnitRouteWithChildren
   WorkforceRoute: typeof WorkforceRoute
   ForgotPasswordLazyRoute: typeof ForgotPasswordLazyRoute
   ResetPasswordLazyRoute: typeof ResetPasswordLazyRoute
@@ -435,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/workforce'
       fullPath: '/workforce'
       preLoaderRoute: typeof WorkforceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registration-unit': {
+      id: '/registration-unit'
+      path: '/registration-unit'
+      fullPath: '/registration-unit'
+      preLoaderRoute: typeof RegistrationUnitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -514,6 +580,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexLazyRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/registration-unit/': {
+      id: '/registration-unit/'
+      path: '/'
+      fullPath: '/registration-unit/'
+      preLoaderRoute: typeof RegistrationUnitIndexRouteImport
+      parentRoute: typeof RegistrationUnitRoute
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
@@ -534,6 +607,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/codes'
       preLoaderRoute: typeof DashboardCodesLazyRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/registration-unit/login': {
+      id: '/registration-unit/login'
+      path: '/login'
+      fullPath: '/registration-unit/login'
+      preLoaderRoute: typeof RegistrationUnitLoginRouteImport
+      parentRoute: typeof RegistrationUnitRoute
     }
     '/dashboard/family': {
       id: '/dashboard/family'
@@ -563,6 +643,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSeedingRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/registration-unit': {
+      id: '/admin/registration-unit'
+      path: '/registration-unit'
+      fullPath: '/admin/registration-unit'
+      preLoaderRoute: typeof AdminRegistrationUnitRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -582,6 +669,13 @@ declare module '@tanstack/react-router' {
       path: '/families'
       fullPath: '/admin/families'
       preLoaderRoute: typeof AdminFamiliesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/defaulters': {
+      id: '/admin/defaulters'
+      path: '/defaulters'
+      fullPath: '/admin/defaulters'
+      preLoaderRoute: typeof AdminDefaultersRouteImport
       parentRoute: typeof AdminRoute
     }
     '/dashboard/events/': {
@@ -616,9 +710,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminDefaultersRoute: typeof AdminDefaultersRoute
   AdminFamiliesRoute: typeof AdminFamiliesRoute
   AdminHostelsRoute: typeof AdminHostelsRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminRegistrationUnitRoute: typeof AdminRegistrationUnitRoute
   AdminSeedingRoute: typeof AdminSeedingRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -627,9 +723,11 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminDefaultersRoute: AdminDefaultersRoute,
   AdminFamiliesRoute: AdminFamiliesRoute,
   AdminHostelsRoute: AdminHostelsRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminRegistrationUnitRoute: AdminRegistrationUnitRoute,
   AdminSeedingRoute: AdminSeedingRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -663,6 +761,19 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 )
 
+interface RegistrationUnitRouteChildren {
+  RegistrationUnitLoginRoute: typeof RegistrationUnitLoginRoute
+  RegistrationUnitIndexRoute: typeof RegistrationUnitIndexRoute
+}
+
+const RegistrationUnitRouteChildren: RegistrationUnitRouteChildren = {
+  RegistrationUnitLoginRoute: RegistrationUnitLoginRoute,
+  RegistrationUnitIndexRoute: RegistrationUnitIndexRoute,
+}
+
+const RegistrationUnitRouteWithChildren =
+  RegistrationUnitRoute._addFileChildren(RegistrationUnitRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -674,6 +785,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   LeadershipRoute: LeadershipRoute,
   LoginRoute: LoginRoute,
+  RegistrationUnitRoute: RegistrationUnitRouteWithChildren,
   WorkforceRoute: WorkforceRoute,
   ForgotPasswordLazyRoute: ForgotPasswordLazyRoute,
   ResetPasswordLazyRoute: ResetPasswordLazyRoute,

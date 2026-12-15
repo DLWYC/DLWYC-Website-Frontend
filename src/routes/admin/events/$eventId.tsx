@@ -100,7 +100,7 @@ function AdminSubEventPage() {
             type="button"
             onClick={() => handleExport("event")}
             disabled={exporting !== null}
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-white hover:bg-primary/90 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium hover:bg-black/5 disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
             {exporting === "event" ? "Exporting..." : "Export This Event (CSV)"}

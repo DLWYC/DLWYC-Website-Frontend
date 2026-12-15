@@ -12,7 +12,9 @@ import {
   Home,
   LayoutDashboard,
   Power,
+  ShieldAlert,
   ShieldCheck,
+  UserCheck,
   Users,
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -85,6 +87,8 @@ const ADMIN_NAV = [
   { title: "Dashboard", to: "/admin", icon: LayoutDashboard, exact: true },
   { title: "Users", to: "/admin/users", icon: Users },
   { title: "Events", to: "/admin/events", icon: CalendarDays },
+  { title: "Registration Unit", to: "/admin/registration-unit", icon: UserCheck },
+  { title: "Defaulters", to: "/admin/defaulters", icon: ShieldAlert },
   { title: "Families", to: "/admin/families", icon: Home },
   { title: "Hostels", to: "/admin/hostels", icon: BedDouble },
   { title: "Seeding", to: "/admin/seeding", icon: Database },
