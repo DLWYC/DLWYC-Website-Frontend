@@ -234,7 +234,7 @@ function RouteComponent() {
     [],
   );
   const increment = useCallback(
-    () => setQuantity((q) => Math.min(20, q + 1)),
+    () => setQuantity((q) => Math.min(50, q + 1)),
     [],
   );
 
@@ -526,7 +526,7 @@ function RouteComponent() {
                     How many people?
                   </span>
                   <p className="text-[12px] text-gray-500">
-                    Up to 20 per booking
+                    Up to 50 per booking
                   </p>
                 </div>
                 <div className="flex items-center gap-4">
