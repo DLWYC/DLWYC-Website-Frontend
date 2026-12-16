@@ -1,9 +1,8 @@
 FROM node:22-alpine AS build
 
 WORKDIR /app
-RUN corepack enable
-
-COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && corepack prepare pnpm@10.8.1 --activate
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
