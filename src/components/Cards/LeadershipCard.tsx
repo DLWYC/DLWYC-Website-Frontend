@@ -34,8 +34,7 @@ export function LeaderTile({
               className="text-[20px] bg-primary-main text-white font-rubik h-full w-full object-cover "
             />
             <AvatarFallback className="text-[15px] bg-primary-main text-white font-rubik">
-              {person?.fullName
-                .split(" ")
+              {person?.fullName?.split(" ")
                 .map((part: any) => part[0])
                 .join("")}
             </AvatarFallback>
